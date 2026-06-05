@@ -1,0 +1,13 @@
+<section class="page-grid">
+  <article class="glass-panel panel panel-hero">
+    <p class="eyebrow">Resources</p>
+    <h2>Centralize your playbooks, briefs, and enablement assets.</h2>
+    <p class="muted">Everything your team needs to move from insight to execution is here.</p>
+  </article>
+
+  <article class="glass-panel panel resource-card" *ngFor="let item of resources">
+    <span class="resource-tag">{{ item.status }}</span>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.meta }}</p>
+  </article>
+</section>

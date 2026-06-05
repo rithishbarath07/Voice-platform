@@ -1,0 +1,38 @@
+<section class="page-grid">
+  <article class="glass-panel panel panel-hero">
+    <p class="eyebrow">My Campaign</p>
+    <h2>Omnichannel campaign orchestration, fully visualized.</h2>
+    <p class="muted">Monitor performance, journey health, and HCP outreach in one secure workspace.</p>
+  </article>
+
+  <article class="glass-panel panel stat-card"><strong>3</strong><span>Active campaigns</span></article>
+  <article class="glass-panel panel stat-card"><strong>47.2K</strong><span>Total contacts</span></article>
+  <article class="glass-panel panel stat-card"><strong>72.4%</strong><span>Average engagement</span></article>
+
+  <article class="glass-panel panel wide-panel">
+    <div class="panel-head"><h3>Campaign performance</h3><span class="pill-chip">Live</span></div>
+    <div class="bar-chart" *ngFor="let item of campaigns">
+      <div class="bar-label-row"><strong>{{ item.name }}</strong><span>{{ item.progress }}</span></div>
+      <div class="bar-track"><div class="bar-fill" [style.width.%]="item.progress.replace('%','')" [style.background-color]="item.color"></div></div>
+      <small>{{ item.type }} · {{ item.contacts }} contacts · {{ item.status }}</small>
+    </div>
+  </article>
+
+  <article class="glass-panel panel">
+    <div class="panel-head"><h3>Live activity</h3></div>
+    <ul class="bullet-list">
+      <li *ngFor="let item of activities">{{ item }}</li>
+    </ul>
+  </article>
+
+  <article class="glass-panel panel">
+    <div class="panel-head"><h3>Campaign queue</h3></div>
+    <ul class="campaign-list">
+      <li *ngFor="let item of campaigns">
+        <span class="dot" [style.background-color]="item.color"></span>
+        <strong>{{ item.name }}</strong>
+        <em>{{ item.type }}</em>
+      </li>
+    </ul>
+  </article>
+</section>

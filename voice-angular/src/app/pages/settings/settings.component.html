@@ -1,0 +1,12 @@
+<section class="page-grid">
+  <article class="glass-panel panel panel-hero">
+    <p class="eyebrow">Settings</p>
+    <h2>Keep the workspace aligned to your team’s operating rules.</h2>
+    <p class="muted">Review preferences, notifications, and governance controls in one place.</p>
+  </article>
+
+  <article class="glass-panel panel settings-card" *ngFor="let item of settings">
+    <strong>{{ item.label }}</strong>
+    <span>{{ item.value }}</span>
+  </article>
+</section>

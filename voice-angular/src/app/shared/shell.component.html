@@ -1,0 +1,63 @@
+<section class="dashboard-shell">
+  <aside class="sidebar glass-panel">
+    <div class="sidebar-logo">
+      <div class="brand-logo-group" aria-label="VOICE logo">
+        <svg class="logo-box" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 24 C18 13 27 4 38 4 H82 C93 4 102 13 102 24 V64 C102 75 93 84 82 84 H48 C42 84 32 93 27 99 C25.5 100.8 24.5 99.8 25 97 L27 84 C22 84 18 80 18 75 Z" fill="url(#bubbleGrad)"/>
+          <defs>
+            <linearGradient id="bubbleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#18A9E5"/>
+              <stop offset="50%" stop-color="#18A9E5"/>
+              <stop offset="50%" stop-color="#F4C542"/>
+              <stop offset="100%" stop-color="#EAA115"/>
+            </linearGradient>
+          </defs>
+          <rect x="28.5" y="42" width="3" height="4" rx="1.5" fill="white"/>
+          <rect x="34.5" y="40" width="3" height="8" rx="1.5" fill="white"/>
+          <rect x="40.5" y="36.5" width="3" height="15" rx="1.5" fill="white"/>
+          <rect x="46.5" y="33" width="3" height="22" rx="1.5" fill="white"/>
+          <rect x="52.5" y="29.5" width="3" height="29" rx="1.5" fill="white"/>
+          <rect x="58.5" y="26" width="3" height="36" rx="1.5" fill="white"/>
+          <rect x="64.5" y="29.5" width="3" height="29" rx="1.5" fill="white"/>
+          <rect x="70.5" y="33" width="3" height="22" rx="1.5" fill="white"/>
+          <rect x="76.5" y="36.5" width="3" height="15" rx="1.5" fill="white"/>
+          <rect x="82.5" y="40" width="3" height="8" rx="1.5" fill="white"/>
+          <rect x="88.5" y="42" width="3" height="4" rx="1.5" fill="white"/>
+        </svg>
+        <span class="logo-text">VOICE</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a class="nav-item" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a class="nav-item" routerLink="/campaigns" routerLinkActive="active">My Campaign</a>
+      <a class="nav-item" routerLink="/calendar" routerLinkActive="active">Calendar</a>
+      <a class="nav-item" routerLink="/resources" routerLinkActive="active">Resources</a>
+      <a class="nav-item" routerLink="/settings" routerLinkActive="active">Settings</a>
+    </nav>
+    <div class="sidebar-footer" *ngIf="user$ | async as user">
+      <div class="user-card">
+        <div class="user-avatar">{{ user.name.slice(0, 2).toUpperCase() }}</div>
+        <div class="user-info">
+          <span class="user-name">{{ user.name }}</span>
+          <span class="user-role">{{ user.role }}</span>
+        </div>
+        <button class="ghost-btn" type="button" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar glass-panel">
+      <div>
+        <p class="eyebrow">Healthcare CRM</p>
+        <h1>VOICE workspace</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" type="button">Export</button>
+        <button class="primary-btn" type="button" (click)="logout()">Secure sign out</button>
+      </div>
+    </header>
+    <router-outlet />
+  </main>
+</section>
