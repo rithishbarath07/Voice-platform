@@ -53,9 +53,30 @@
         <p class="eyebrow">Healthcare CRM</p>
         <h1>VOICE workspace</h1>
       </div>
-      <div class="topbar-actions">
-        <button class="ghost-btn" type="button">Export</button>
-        <button class="primary-btn" type="button" (click)="logout()">Secure sign out</button>
+      
+      <!-- Topbar Actions containing Profile widget -->
+      <div class="topbar-actions" *ngIf="user$ | async as user">
+        <div class="topbar-profile" (click)="toggleDropdown($event)">
+          <div class="topbar-profile-avatar">{{ user.name.slice(0, 2).toUpperCase() }}</div>
+          <div class="topbar-profile-info">
+            <span class="topbar-profile-name">{{ user.name }}</span>
+            <span class="topbar-profile-role">{{ user.role }}</span>
+          </div>
+          <svg class="topbar-profile-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          
+          <!-- Dropdown Options Menu -->
+          <div class="profile-dropdown glass-panel" [class.show]="showDropdown">
+            <a class="dropdown-item" routerLink="/settings">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Account Settings
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item logout-btn" (click)="logout()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Sign out
+            </button>
+          </div>
+        </div>
       </div>
     </header>
     <router-outlet />

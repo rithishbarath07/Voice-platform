@@ -1,13 +1,238 @@
-<section class="page-grid">
-  <article class="glass-panel panel panel-hero">
-    <p class="eyebrow">Resources</p>
-    <h2>Centralize your playbooks, briefs, and enablement assets.</h2>
-    <p class="muted">Everything your team needs to move from insight to execution is here.</p>
-  </article>
+<div class="page-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Resources</h1>
+      <p class="page-subtitle">Playbooks, templates, journey blueprints, and compliance guides for your team.</p>
+    </div>
+    <button type="button" class="btn-primary" (click)="openAddModal()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 6px; vertical-align: middle;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Resource
+    </button>
+  </div>
 
-  <article class="glass-panel panel resource-card" *ngFor="let item of resources">
-    <span class="resource-tag">{{ item.status }}</span>
-    <h3>{{ item.title }}</h3>
-    <p>{{ item.meta }}</p>
-  </article>
-</section>
+  <!-- Search & Category Filters -->
+  <div class="resources-controls glass-panel">
+    <div class="search-bar-wrapper">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-input" placeholder="Search playbooks, templates, checklists..." [(ngModel)]="searchTerm" />
+    </div>
+
+    <div class="filter-tabs">
+      <button 
+        *ngFor="let cat of categories" 
+        type="button" 
+        class="filter-tab" 
+        [class.active]="selectedCategory === cat"
+        (click)="selectCategory(cat)">
+        {{ cat }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredResources.length === 0" class="empty-state glass-panel">
+    <div class="empty-icon">📂</div>
+    <h3>No resources found</h3>
+    <p>We couldn't find any resource matching your criteria. Try adjusting your filters or search term.</p>
+  </div>
+
+  <!-- Resources Grid -->
+  <div *ngIf="filteredResources.length > 0" class="resources-grid">
+    <div 
+      *ngFor="let item of filteredResources" 
+      class="resource-card glass-panel"
+      (click)="openPreview(item)">
+      
+      <div class="resource-card-cover">
+        <img [src]="item.image" alt="{{ item.name }} cover" class="card-cover-img" />
+        <span class="status-badge" [class.badge-new]="item.status === 'New'" [class.badge-updated]="item.status === 'Updated'" [class.badge-ready]="item.status === 'Ready' || item.status === 'Verified'">
+          {{ item.status }}
+        </span>
+        <div class="card-cover-overlay">
+          <div class="resource-icon-circle" [style.background-color]="item.color + '22'" [style.color]="item.color">
+            {{ item.icon }}
+          </div>
+        </div>
+      </div>
+      
+      <div class="resource-card-body">
+        <span class="resource-type" [style.color]="item.color">{{ item.type }}</span>
+        <h3 class="resource-name">{{ item.name }}</h3>
+        <p class="resource-desc">{{ item.desc }}</p>
+        
+        <div class="card-footer-row">
+          <span class="resource-meta-text">{{ item.meta }}</span>
+          <button type="button" class="btn-text resource-open" (click)="$event.stopPropagation(); openPreview(item)">
+            Open resource →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Resource Preview Reader -->
+<div class="modal-overlay" [class.show]="selectedResource !== null" (click)="closePreview()">
+  <div class="modal preview-modal glass-panel" *ngIf="selectedResource" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <span class="resource-type">{{ selectedResource.type }}</span>
+        <h2 class="modal-title">{{ selectedResource.name }}</h2>
+      </div>
+      <button type="button" class="modal-close" (click)="closePreview()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body preview-layout">
+      <!-- Main Reader Area -->
+      <div class="reader-area">
+        <div class="mock-doc-container">
+          <div class="doc-header">
+            <div class="doc-logo">VOICE Platform</div>
+            <div class="doc-title-bar">{{ selectedResource.name }}</div>
+          </div>
+          <div class="doc-content-body">
+            <h4 class="doc-section-title">1. Introduction & Overview</h4>
+            <p>{{ selectedResource.detailDesc }}</p>
+            
+            <h4 class="doc-section-title" style="margin-top: 1.5rem;">2. Operational Process & Guidelines</h4>
+            <p>This document is verified and active for the current VOICE Healthcare CRM workspace. Standard compliance measures must be followed at all times. For updates or modifications, contact the author listed in the resource metadata panel.</p>
+            
+            <div class="mock-doc-visual-bar" [style.background]="selectedResource.color"></div>
+            
+            <h4 class="doc-section-title" style="margin-top: 1.5rem;">3. Summary Checklist</h4>
+            <ul class="doc-checklist">
+              <li>✔️ Review pre-approved regional compliance rules</li>
+              <li>✔️ Cross-reference contact lists before outbound operations</li>
+              <li>✔️ Log touchpoints and customer engagement responses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metadata Sidebar -->
+      <aside class="meta-sidebar">
+        <div class="sidebar-section">
+          <h5>Resource Details</h5>
+          <div class="meta-item">
+            <span class="label">Status</span>
+            <span class="value badge-ready">{{ selectedResource.status }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Format</span>
+            <span class="value">{{ selectedResource.meta.split(' · ')[0] }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Details</span>
+            <span class="value">{{ selectedResource.meta.split(' · ')[1] }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Size</span>
+            <span class="value">{{ selectedResource.size }}</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h5>Publishing Info</h5>
+          <div class="meta-item">
+            <span class="label">Author</span>
+            <span class="value" style="font-weight: 600;">{{ selectedResource.author }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Updated</span>
+            <span class="value">{{ selectedResource.updatedAt }}</span>
+          </div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button type="button" class="btn-primary w-100" (click)="showToast('success', 'Download Started', 'Downloading resource file...')">
+            Download File
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" (click)="closePreview()">Close Reader</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add / Request Resource -->
+<div class="modal-overlay" [class.show]="showAddModal" (click)="closeAddModal()">
+  <div class="modal glass-panel" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title">Add New Resource</h2>
+        <p class="modal-subtitle">Share playbooks, templates, or compliance docs with the workspace.</p>
+      </div>
+      <button type="button" class="modal-close" (click)="closeAddModal()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" for="resName">Resource Name</label>
+        <input type="text" id="resName" class="form-input" placeholder="e.g. Hospital Sales Strategy Guide" [(ngModel)]="newResourceName" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="resType">Resource Type</label>
+        <select id="resType" class="form-select" [(ngModel)]="newResourceType">
+          <option value="Guide">Guide / Playbook</option>
+          <option value="Templates">Email / SMS Templates</option>
+          <option value="Journeys">Journey Blueprint</option>
+          <option value="Compliance">Compliance & legal</option>
+          <option value="Reference">Reference Glossary</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="resDesc">Brief Description</label>
+        <textarea id="resDesc" class="form-textarea" rows="3" placeholder="What is this resource about? Summarize key points..." [(ngModel)]="newResourceDesc"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="resLength">Length / Format details</label>
+        <input type="text" id="resLength" class="form-input" placeholder="e.g. 15 pages, 6 flows, Excel sheet" [(ngModel)]="newResourceLength" />
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" (click)="closeAddModal()">Cancel</button>
+      <button type="button" class="btn-primary" style="margin-left: 12px;" (click)="saveNewResource()">Save Resource</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Toast Alerts System -->
+<div class="toast-container" *ngIf="toasts.length > 0">
+  <div 
+    *ngFor="let toast of toasts" 
+    class="toast" 
+    [class.toast-success]="toast.type === 'success'"
+    [class.toast-error]="toast.type === 'error'"
+    [class.toast-warning]="toast.type === 'warning'"
+    [class.toast-info]="toast.type === 'info'">
+    
+    <span class="toast-icon">
+      <ng-container [ngSwitch]="toast.type">
+        <span *ngSwitchCase="'success'">✅</span>
+        <span *ngSwitchCase="'error'">❌</span>
+        <span *ngSwitchCase="'warning'">⚠️</span>
+        <span *ngSwitchDefault>ℹ️</span>
+      </ng-container>
+    </span>
+
+    <div class="toast-msg">
+      <div class="toast-title">{{ toast.title }}</div>
+      <div class="toast-body">{{ toast.body }}</div>
+    </div>
+    
+    <button type="button" class="toast-close" (click)="closeToast(toast.id)">&times;</button>
+  </div>
+</div>
+

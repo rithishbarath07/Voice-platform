@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, HostListener } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 
@@ -15,6 +15,17 @@ export class ShellComponent {
   private readonly router = inject(Router);
 
   readonly user$ = this.authService.user$;
+  showDropdown = false;
+
+  toggleDropdown(event: Event): void {
+    event.stopPropagation();
+    this.showDropdown = !this.showDropdown;
+  }
+
+  @HostListener('document:click')
+  closeDropdown(): void {
+    this.showDropdown = false;
+  }
 
   logout(): void {
     this.authService.logout();
