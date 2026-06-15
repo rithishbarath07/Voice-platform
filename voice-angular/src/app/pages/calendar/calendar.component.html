@@ -1,0 +1,348 @@
+<div class="cal-page">
+  <div class="cal-master-card">
+    <div class="cal-deco cal-deco-dots cal-deco-tl" aria-hidden="true"></div>
+    <div class="cal-deco cal-deco-dots cal-deco-tr" aria-hidden="true"></div>
+    <span class="cal-deco-orb cal-deco-orb-blue" aria-hidden="true"></span>
+    <span class="cal-deco-orb cal-deco-orb-gold" aria-hidden="true"></span>
+    <div class="cal-deco-ring" aria-hidden="true"></div>
+
+    <div class="cal-card-top">
+      <h2 class="cal-period-title">{{ getPeriodTitle() }}</h2>
+      <div class="cal-nav-pill">
+        <button type="button" class="cal-nav-arrow" (click)="calNavPrev()" aria-label="Previous">&lsaquo;</button>
+        <button type="button" class="cal-nav-today" (click)="calGoToday()">Today</button>
+        <button type="button" class="cal-nav-arrow" (click)="calNavNext()" aria-label="Next">&rsaquo;</button>
+      </div>
+      <button type="button" class="cal-btn-new" (click)="openCalEventModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Event
+      </button>
+    </div>
+
+    <div class="cal-badges-row">
+      <span class="cal-badge cal-badge-blue">{{ meetingsMonthCount }} events this month</span>
+      <span class="cal-badge cal-badge-gold">{{ campaignsCount }} active campaigns</span>
+      <span class="cal-badge cal-badge-outline" id="calBadgeFocus">Focus score: {{ focusScore }}%</span>
+    </div>
+
+    <div class="cal-controls-row">
+      <div class="cal-view-switch">
+        <button type="button" class="cal-switch-btn" [class.active]="view === 'month'" (click)="calSetView('month')">Month</button>
+        <button type="button" class="cal-switch-btn" [class.active]="view === 'week'" (click)="calSetView('week')">Week</button>
+        <button type="button" class="cal-switch-btn" [class.active]="view === 'day'" (click)="calSetView('day')">Day</button>
+        <button type="button" class="cal-switch-btn" [class.active]="view === 'agenda'" (click)="calSetView('agenda')">Agenda</button>
+      </div>
+      <div class="cal-filter-chips">
+        <button type="button" class="cal-filter-chip" [class.active]="filter === 'all'" (click)="calSetFilter('all')">All</button>
+        <button type="button" class="cal-filter-chip" [class.active]="filter === 'campaign'" (click)="calSetFilter('campaign')">Campaigns</button>
+        <button type="button" class="cal-filter-chip" [class.active]="filter === 'journey'" (click)="calSetFilter('journey')">Journeys</button>
+        <button type="button" class="cal-filter-chip" [class.active]="filter === 'telecall'" (click)="calSetFilter('telecall')">Calls</button>
+        <button type="button" class="cal-filter-chip" [class.active]="filter === 'meeting'" (click)="calSetFilter('meeting')">Meetings</button>
+      </div>
+    </div>
+
+    <div class="cal-body-layout">
+      <div class="cal-viewport">
+        <!-- MONTH VIEW -->
+        <div class="cal-view main-calendar" [class.active]="view === 'month'">
+          <div class="cal-days-header">
+            <div *ngFor="let d of CAL_WEEKDAYS" class="cal-day-header">{{ d }}</div>
+          </div>
+          <div class="cal-grid">
+            <div *ngFor="let cell of monthGridCells" class="cal-day" 
+                 [class.other-month]="cell.otherMonth" 
+                 [class.today]="cell.isToday" 
+                 [class.selected]="cell.isSelected" 
+                 (click)="calSelectDate(cell.dateStr)">
+              <button type="button" class="cal-add-day-btn" (click)="openCalEventModal(cell.dateStr); $event.stopPropagation()" title="Add event">+</button>
+              <span class="cal-day-num">{{ cell.dayNum }}</span>
+              <div class="cal-day-events">
+                <span *ngFor="let ev of cell.events.slice(0, 2)" 
+                      class="cal-ev-pill cal-ev-{{ev.type}}" 
+                      (click)="openCalEventModal(cell.dateStr, ev); $event.stopPropagation()"
+                      [style.--pill-bg]="CAL_TYPES[ev.type]?.tint" 
+                      [style.--pill-text]="CAL_TYPES[ev.type]?.text">
+                  <span class="cal-ev-icon" [ngSwitch]="ev.type">
+                    <svg *ngSwitchCase="'campaign'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                    <svg *ngSwitchCase="'meeting'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                    <svg *ngSwitchCase="'telecall'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 5.18a2 2 0 012-2.18h3a2 2 0 012 1.72"/></svg>
+                    <svg *ngSwitchCase="'journey'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h8M8 18h5M14 6l4 12"/></svg>
+                    <svg *ngSwitchCase="'email'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                    <svg *ngSwitchDefault width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                  </span>
+                  <span class="cal-ev-text">{{ ev.title }}</span>
+                </span>
+                <span *ngIf="cell.events.length > 2" class="cal-day-more">+{{ cell.events.length - 2 }}</span>
+              </div>
+              <span *ngIf="cell.events.length" class="cal-day-indicator"></span>
+            </div>
+          </div>
+          <div *ngIf="monthCount > 0" class="cal-month-footer">
+            <span class="cal-month-bar"></span>
+            <span>{{ monthCount }} scheduled this month</span>
+          </div>
+        </div>
+
+        <!-- WEEK VIEW -->
+        <div class="cal-view cal-week-view" [class.active]="view === 'week'">
+          <div class="cal-week-wrap" style="--slot-h:40px;--head-h:56px;--total-h:520px">
+            <div class="cal-week-scroll">
+              <div class="cal-week-grid">
+                <div class="cal-week-corner"></div>
+                <div *ngFor="let h of weekDaysHeader" class="cal-week-col-head" [class.today]="h.isToday" [class.selected]="h.isSelected" (click)="calSelectDate(h.dateStr)">
+                  <span class="cal-week-dow">{{ h.name }}</span>
+                  <button type="button" class="cal-week-day-num">{{ h.dayNum }}</button>
+                </div>
+                <ng-container *ngFor="let hr of weekHours">
+                  <div class="cal-week-hour">{{ hr.label }}</div>
+                  <div *ngFor="let h of weekDaysHeader" class="cal-week-slot" (dblclick)="onWeekSlotDblClick(h.dateStr, hr.hour)"></div>
+                </ng-container>
+              </div>
+              <div class="cal-week-events-layer">
+                <button *ngFor="let block of weekEventBlocks" type="button" class="cal-week-block cal-ev-{{block.event.type}}" (click)="openCalEventModal(block.event.date, block.event)" [ngStyle]="block.style">
+                  <span class="cal-ev-icon" [ngSwitch]="block.event.type">
+                    <svg *ngSwitchCase="'campaign'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                    <svg *ngSwitchCase="'meeting'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                    <svg *ngSwitchCase="'telecall'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 5.18a2 2 0 012-2.18h3a2 2 0 012 1.72"/></svg>
+                    <svg *ngSwitchCase="'journey'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h8M8 18h5M14 6l4 12"/></svg>
+                    <svg *ngSwitchCase="'email'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                    <svg *ngSwitchDefault width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                  </span>
+                  <span class="cal-week-block-title">{{ block.event.title }}</span>
+                  <span class="cal-week-block-time">{{ block.event.startTime }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY VIEW -->
+        <div class="cal-view cal-day-view" [class.active]="view === 'day'">
+          <div class="cal-day-header-bar" [class.today]="isToday(selectedDate)">
+            <div>
+              <span class="cal-day-header-dow">{{ selectedDate.toLocaleDateString('default', { weekday: 'long' }) }}</span>
+              <span class="cal-day-header-date">{{ selectedDate.toLocaleDateString('default', { month: 'long', day: 'numeric', year: 'numeric' }) }}</span>
+            </div>
+            <button type="button" class="cal-day-add-btn" (click)="openCalEventModal(calFormatDate(selectedDate))">+ Add on this day</button>
+          </div>
+          <div class="cal-day-timeline" style="--slot-h:48px;--total-h:624px">
+            <div *ngFor="let hr of dayHours" class="cal-day-hour-row">
+              <span class="cal-day-hour-label">{{ hr.label }}</span>
+              <div class="cal-day-hour-line"></div>
+            </div>
+            <div class="cal-day-blocks">
+              <button *ngFor="let block of dayEventBlocks" type="button" class="cal-day-block cal-ev-{{block.event.type}}" (click)="openCalEventModal(block.event.date, block.event)" [ngStyle]="block.style">
+                <span class="cal-day-block-icon" [ngSwitch]="block.event.type">
+                  <svg *ngSwitchCase="'campaign'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                  <svg *ngSwitchCase="'meeting'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                  <svg *ngSwitchCase="'telecall'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 5.18a2 2 0 012-2.18h3a2 2 0 012 1.72"/></svg>
+                  <svg *ngSwitchCase="'journey'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h8M8 18h5M14 6l4 12"/></svg>
+                  <svg *ngSwitchCase="'email'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                  <svg *ngSwitchDefault width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                </span>
+                <div class="cal-day-block-body">
+                  <span class="cal-day-block-title">{{ block.event.title }}</span>
+                  <span class="cal-day-block-meta">{{ block.event.startTime }}{{ block.event.endTime ? ' – ' + block.event.endTime : '' }} · {{ CAL_TYPES[block.event.type]?.label || block.event.type }}</span>
+                </div>
+              </button>
+              <div *ngIf="!dayEventBlocks.length" class="cal-day-empty-overlay">
+                <p>No events scheduled</p>
+                <span>Double-click the timeline or use New Event</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AGENDA VIEW -->
+        <div class="cal-view cal-agenda-view" [class.active]="view === 'agenda'">
+          <div class="cal-agenda-list">
+            <div *ngFor="let grp of agendaGroups">
+              <div class="cal-agenda-group-title">{{ grp.dateLabel }}</div>
+              <div *ngFor="let ev of grp.events" class="cal-event-card" (click)="openCalEventModal(ev.date, ev)" [ngStyle]="getEventCardStyle(ev)">
+                <div class="cal-event-card-accent" [style.background]="CAL_TYPES[ev.type]?.tint"></div>
+                <div class="cal-event-card-inner">
+                  <div class="cal-event-card-time">{{ ev.startTime || 'All day' }}{{ ev.endTime ? ' – ' + ev.endTime : '' }}</div>
+                  <div class="cal-event-card-title">
+                    <span [ngSwitch]="ev.type">
+                      <svg *ngSwitchCase="'campaign'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                      <svg *ngSwitchCase="'meeting'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                      <svg *ngSwitchCase="'telecall'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 5.18a2 2 0 012-2.18h3a2 2 0 012 1.72"/></svg>
+                      <svg *ngSwitchCase="'journey'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h8M8 18h5M14 6l4 12"/></svg>
+                      <svg *ngSwitchCase="'email'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                      <svg *ngSwitchDefault width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                    </span>
+                    &nbsp;{{ ev.title }}
+                  </div>
+                  <div class="cal-event-card-meta">{{ CAL_TYPES[ev.type]?.label || ev.type }}{{ ev.description ? ' · ' + ev.description : '' }}</div>
+                  <div class="cal-event-card-actions">
+                    <button type="button" class="cal-event-action-btn" (click)="openCalEventModal(ev.date, ev); $event.stopPropagation()">Edit</button>
+                    <button type="button" class="cal-event-action-btn danger" (click)="calDeleteEvent(ev.id); $event.stopPropagation()">Delete</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="!agendaGroups.length" class="cal-empty-state">
+              <strong>No events this month</strong>
+              <span>Click New Event to schedule anything.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE DETAIL PANEL -->
+      <aside class="cal-detail-panel">
+        <div class="cal-side-mini-stats">
+          <div class="cal-side-stat">
+            <span class="cal-side-stat-val">{{ todayCount }}</span>
+            <span class="cal-side-stat-lbl">Today</span>
+          </div>
+          <div class="cal-side-stat gold">
+            <span class="cal-side-stat-val">{{ thisWeekCount }}</span>
+            <span class="cal-side-stat-lbl">This week</span>
+          </div>
+          <div class="cal-side-stat">
+            <span class="cal-side-stat-val">{{ monthCount }}</span>
+            <span class="cal-side-stat-lbl">Month</span>
+          </div>
+        </div>
+
+        <div class="cal-detail-head">
+          <div>
+            <span class="cal-detail-label">Selected day</span>
+            <span class="cal-detail-date">{{ selectedDate.toLocaleDateString('default', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) }}</span>
+          </div>
+          <button type="button" class="cal-detail-add" (click)="openCalEventModal(calFormatDate(selectedDate))" title="Add event">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+
+        <div class="cal-detail-events">
+          <div *ngFor="let ev of sidebarEvents" class="cal-event-card" (click)="openCalEventModal(ev.date, ev)" [ngStyle]="getEventCardStyle(ev)">
+            <div class="cal-event-card-accent" [style.background]="CAL_TYPES[ev.type]?.tint"></div>
+            <div class="cal-event-card-inner">
+              <div class="cal-event-card-time">{{ ev.startTime || 'All day' }}{{ ev.endTime ? ' – ' + ev.endTime : '' }}</div>
+              <div class="cal-event-card-title">
+                <span [ngSwitch]="ev.type">
+                  <svg *ngSwitchCase="'campaign'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                  <svg *ngSwitchCase="'meeting'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                  <svg *ngSwitchCase="'telecall'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 5.18a2 2 0 012-2.18h3a2 2 0 012 1.72"/></svg>
+                  <svg *ngSwitchCase="'journey'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h8M8 18h5M14 6l4 12"/></svg>
+                  <svg *ngSwitchCase="'email'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                  <svg *ngSwitchDefault width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                </span>
+                &nbsp;{{ ev.title }}
+              </div>
+              <div class="cal-event-card-meta">{{ CAL_TYPES[ev.type]?.label || ev.type }}{{ ev.description ? ' · ' + ev.description : '' }}</div>
+              <div class="cal-event-card-actions">
+                <button type="button" class="cal-event-action-btn" (click)="openCalEventModal(ev.date, ev); $event.stopPropagation()">Edit</button>
+                <button type="button" class="cal-event-action-btn danger" (click)="calDeleteEvent(ev.id); $event.stopPropagation()">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="!sidebarEvents.length" class="cal-empty-state">
+            <strong>No events on this day</strong>
+            <span>Tap + to add a campaign, journey, call, or meeting.</span>
+          </div>
+        </div>
+
+        <div class="cal-detail-divider"></div>
+        <span class="cal-detail-label">Upcoming</span>
+
+        <div class="cal-detail-events compact">
+          <div *ngFor="let ev of upcomingEvents" class="cal-event-card compact" (click)="openCalEventModal(ev.date, ev)" [ngStyle]="getEventCardStyle(ev)">
+            <div class="cal-event-card-time">{{ calParseDate(ev.date).toLocaleDateString('default', { month: 'short', day: 'numeric' }) }} · {{ ev.startTime || '' }}</div>
+            <div class="cal-event-card-title">{{ ev.title }}</div>
+          </div>
+          <div *ngIf="!upcomingEvents.length" class="cal-empty-state">
+            <strong>No upcoming events</strong>
+            <span>Your schedule is clear ahead.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- Calendar Event Modal -->
+<div class="modal-overlay cal-modal" [class.show]="isModalOpen" (click)="hideCalEventModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title">{{ modalTitle }}</h2>
+        <p class="modal-subtitle">{{ modalSubtitle }}</p>
+      </div>
+      <button type="button" class="modal-close" (click)="hideCalEventModal()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" for="calEventTitle">Event title</label>
+        <input type="text" class="form-input" id="calEventTitle" [(ngModel)]="eventTitle" placeholder="e.g. Spring Outreach review" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="calEventDate">Date</label>
+        <input type="date" class="form-input" id="calEventDate" [(ngModel)]="eventDate" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="calEventStart">Start time</label>
+          <input type="time" class="form-input" id="calEventStart" [(ngModel)]="eventStart" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="calEventEnd">End time</label>
+          <input type="time" class="form-input" id="calEventEnd" [(ngModel)]="eventEnd" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Event type</label>
+        <div class="cal-type-grid">
+          <button type="button" class="cal-type-option" [class.selected]="eventType === 'campaign'" (click)="selectEventType('campaign')">Campaign</button>
+          <button type="button" class="cal-type-option" [class.selected]="eventType === 'journey'" (click)="selectEventType('journey')">Journey</button>
+          <button type="button" class="cal-type-option" [class.selected]="eventType === 'telecall'" (click)="selectEventType('telecall')">Telecall</button>
+          <button type="button" class="cal-type-option" [class.selected]="eventType === 'meeting'" (click)="selectEventType('meeting')">Meeting</button>
+          <button type="button" class="cal-type-option" [class.selected]="eventType === 'email'" (click)="selectEventType('email')">Email</button>
+          <button type="button" class="cal-type-option" [class.selected]="eventType === 'other'" (click)="selectEventType('other')">Other</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Color</label>
+        <div class="cal-color-row">
+          <button *ngFor="let sw of swatches" type="button" class="cal-color-swatch"
+                  [class.selected]="eventColor === sw.color"
+                  [style.background]="sw.color"
+                  [style.color]="sw.color"
+                  (click)="selectEventColor(sw.color)"
+                  [attr.aria-label]="sw.name"></button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="calEventDesc">Description</label>
+        <textarea class="form-textarea" id="calEventDesc" rows="3" [(ngModel)]="eventDesc" placeholder="Optional notes?"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" (click)="hideCalEventModal()">Cancel</button>
+      <button type="button" class="btn-primary" (click)="calSaveEvent()">Save event</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notifications -->
+<div class="toast-container">
+  <div *ngFor="let toast of toasts" class="toast toast-{{ toast.type }}" [class.out]="toast.out">
+    <div class="toast-icon" [ngSwitch]="toast.type">
+      <svg *ngSwitchCase="'success'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <svg *ngSwitchCase="'warning'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <svg *ngSwitchCase="'error'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      <svg *ngSwitchDefault width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    </div>
+    <div class="toast-msg">
+      <div class="toast-title">{{ toast.title }}</div>
+      <div class="toast-body">{{ toast.body }}</div>
+    </div>
+    <button class="toast-close" (click)="dismissToast(toast.id)" style="margin-left: auto; border: none; background: none; color: #94A3B8; cursor: pointer; padding: 2px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</div>

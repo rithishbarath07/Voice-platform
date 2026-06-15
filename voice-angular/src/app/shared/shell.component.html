@@ -1,0 +1,132 @@
+<section class="dashboard-shell">
+  <aside class="sidebar glass-panel" [class.open]="sidebarOpen">
+    <div class="sidebar-logo">
+      <div class="brand-logo-group" aria-label="VOICE logo">
+        <svg class="logo-box" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 24 C18 13 27 4 38 4 H82 C93 4 102 13 102 24 V64 C102 75 93 84 82 84 H48 C42 84 32 93 27 99 C25.5 100.8 24.5 99.8 25 97 L27 84 C22 84 18 80 18 75 Z" fill="url(#bubbleGrad)"/>
+          <defs>
+            <linearGradient id="bubbleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#18A9E5"/>
+              <stop offset="50%" stop-color="#18A9E5"/>
+              <stop offset="50%" stop-color="#F4C542"/>
+              <stop offset="100%" stop-color="#EAA115"/>
+            </linearGradient>
+          </defs>
+          <rect x="28.5" y="42" width="3" height="4" rx="1.5" fill="white"/>
+          <rect x="34.5" y="40" width="3" height="8" rx="1.5" fill="white"/>
+          <rect x="40.5" y="36.5" width="3" height="15" rx="1.5" fill="white"/>
+          <rect x="46.5" y="33" width="3" height="22" rx="1.5" fill="white"/>
+          <rect x="52.5" y="29.5" width="3" height="29" rx="1.5" fill="white"/>
+          <rect x="58.5" y="26" width="3" height="36" rx="1.5" fill="white"/>
+          <rect x="64.5" y="29.5" width="3" height="29" rx="1.5" fill="white"/>
+          <rect x="70.5" y="33" width="3" height="22" rx="1.5" fill="white"/>
+          <rect x="76.5" y="36.5" width="3" height="15" rx="1.5" fill="white"/>
+          <rect x="82.5" y="40" width="3" height="8" rx="1.5" fill="white"/>
+          <rect x="88.5" y="42" width="3" height="4" rx="1.5" fill="white"/>
+        </svg>
+        <span class="logo-text">VOICE</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a class="nav-item" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a class="nav-item" routerLink="/campaigns" routerLinkActive="active">My Campaign</a>
+      <a class="nav-item" routerLink="/calendar" routerLinkActive="active">Calendar</a>
+      <a class="nav-item" routerLink="/resources" routerLinkActive="active">Resources</a>
+      <a class="nav-item" routerLink="/settings" routerLinkActive="active">Settings</a>
+    </nav>
+
+    <div class="sidebar-footer" *ngIf="user$ | async as user">
+      <div class="user-card">
+        <div class="user-avatar">{{ user.name.slice(0, 2).toUpperCase() }}</div>
+        <div class="user-info">
+          <span class="user-name">{{ user.name }}</span>
+          <span class="user-role">{{ user.role }}</span>
+        </div>
+        <button type="button" class="ghost-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="mobile-overlay" [class.show]="sidebarOpen" (click)="toggleSidebar(false)"></div>
+
+  <main class="main-content">
+    <header class="topbar glass-panel">
+      <div class="topbar-left">
+        <button class="hamburger-btn" type="button" (click)="toggleSidebar(true)" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="breadcrumb">
+          <span class="breadcrumb-root">VOICE</span>
+          <svg class="breadcrumb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span class="breadcrumb-current">{{ currentPageLabel }}</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-bar">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" placeholder="Search HCPs, campaigns, regions, journeys..." [(ngModel)]="searchTerm" />
+          <span class="search-kbd">?K</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-btn" type="button" (click)="toggleNotifications($event)" id="notifBtn" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+        </button>
+
+        <div class="topbar-profile" (click)="toggleProfileDropdown($event)">
+          <div class="topbar-profile-avatar">{{ userInitials }}</div>
+          <div class="topbar-profile-info">
+            <span class="topbar-profile-name">{{ userName }}</span>
+            <span class="topbar-profile-role">{{ userRole }}</span>
+          </div>
+          <svg class="topbar-profile-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+
+          <div class="profile-dropdown glass-panel" [class.show]="showDropdown">
+            <a class="dropdown-item" routerLink="/settings">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Account Settings
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item logout-btn" (click)="logout()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="notification-panel" [class.show]="showNotifications">
+      <div class="notif-header">
+        <div>
+          <p class="notif-title">Notifications</p>
+          <p class="notif-subtitle">Latest system and campaign alerts.</p>
+        </div>
+        <button class="notif-mark-all" type="button" (click)="markAllNotificationsRead()">Mark all read</button>
+      </div>
+      <div class="notif-list">
+        <div class="notif-item unread" *ngFor="let note of notifications">
+          <span class="notif-dot" [class.muted]="note.read"></span>
+          <div class="notif-content">
+            <p class="notif-text" [innerHTML]="note.message"></p>
+            <span class="notif-time">{{ note.time }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="notif-footer">
+        <button type="button" class="notif-view-all">View all notifications</button>
+      </div>
+    </div>
+
+    <div class="page-container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</section>

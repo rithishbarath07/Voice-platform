@@ -1,0 +1,941 @@
+<div class="campaigns-page">
+  <div class="camp-master-card">
+    <div class="camp-deco camp-deco-dots camp-deco-tl" aria-hidden="true"></div>
+    <div class="camp-deco camp-deco-dots camp-deco-tr" aria-hidden="true"></div>
+    <span class="camp-deco-orb camp-deco-orb-blue" aria-hidden="true"></span>
+    <span class="camp-deco-orb camp-deco-orb-gold" aria-hidden="true"></span>
+
+    <!-- Header -->
+    <header class="campaigns-header">
+      <div class="campaigns-header-content">
+        <h1 class="camp-page-title">My Campaign</h1>
+        <p class="camp-page-subtitle">Manage voice campaigns, HCP outreach journeys, and omnichannel engagement workflows.</p>
+      </div>
+      <div class="campaigns-header-actions">
+        <button type="button" class="camp-btn-outline" (click)="openFilterDrawer()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+          Filters
+        </button>
+        <button type="button" class="camp-btn-outline" (click)="exportCampaigns()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export
+        </button>
+        <button type="button" class="camp-btn-primary" (click)="showNewCampaignModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Create Campaign
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Grid -->
+    <div class="campaigns-kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/><path d="M12 9v6M15 10v4M9 11v2"/>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Active Campaigns</span>
+          <div class="kpi-value-group">
+            <span class="kpi-value">{{ activeCampaignsCount }}</span>
+            <span class="kpi-change positive">↑ 12%</span>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon gold">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Total Contacts</span>
+          <div class="kpi-value-group">
+            <span class="kpi-value">{{ totalContactsCount }}</span>
+            <span class="kpi-change positive">↑ 8.4%</span>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Avg Engagement</span>
+          <div class="kpi-value-group">
+            <span class="kpi-value">{{ avgEngagementRate }}</span>
+            <span class="kpi-change positive">↑ 5.2%</span>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="21 8 21 21 3 21 3 10"/><line x1="1" y1="1" x2="23" y2="1"/><path d="M10 4h4"/><path d="M10 8h4"/>
+          </svg>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Calls This Month</span>
+          <div class="kpi-value-group">
+            <span class="kpi-value">{{ callsThisMonthCount }}</span>
+            <span class="kpi-change positive">↑ 23.8%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Spotlight -->
+    <div class="camp-spotlight" *ngIf="featuredCampaign">
+      <div class="camp-spotlight-glow" [style.--spot-color]="featuredCampaign.color"></div>
+      <div class="camp-spotlight-inner">
+        <span class="camp-spotlight-label">Featured campaign</span>
+        <h2 class="camp-spotlight-title">{{ featuredCampaign.name }}</h2>
+        <p class="camp-spotlight-desc">{{ featuredCampaign.progress }}% complete · {{ getHcpCount(featuredCampaign).toLocaleString() }} HCPs · {{ featuredCampaign.rate }} engagement</p>
+        <div class="camp-spotlight-actions">
+          <button type="button" class="camp-btn-primary camp-btn-sm" (click)="viewCampaign(featuredCampaign.id)">View journey</button>
+          <button type="button" class="camp-btn-outline camp-btn-sm" (click)="createJourney(featuredCampaign.id)">Edit workflow</button>
+        </div>
+      </div>
+      <div class="camp-spotlight-ring" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(24,169,229,0.12)" stroke-width="8"/>
+          <circle cx="60" cy="60" r="52" fill="none" [attr.stroke]="featuredCampaign.color" stroke-width="8"
+                  [attr.stroke-dasharray]="(featuredCampaign.progress * 3.27) + ' 327'" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+        </svg>
+        <span class="camp-spotlight-pct">{{ featuredCampaign.progress }}%</span>
+      </div>
+    </div>
+
+    <!-- Pulse Strip -->
+    <div class="camp-pulse-strip">
+      <div class="camp-pulse-item">
+        <span class="camp-pulse-dot live"></span>
+        <span>{{ activeCampaignsCount }} campaigns live</span>
+      </div>
+      <div class="camp-pulse-item">
+        <span class="camp-pulse-icon">🛤️</span>
+        <span>{{ configuredJourneysCount }} journeys configured</span>
+      </div>
+      <div class="camp-pulse-item">
+        <span class="camp-pulse-icon">📈</span>
+        <span>+12% engagement this week</span>
+      </div>
+      <div class="camp-pulse-item">
+        <span class="camp-pulse-icon">📞</span>
+        <span>{{ averageCallsPerDay.toLocaleString() }} calls avg/day</span>
+      </div>
+    </div>
+
+    <!-- Channel Strip -->
+    <div class="camp-channel-strip">
+      <div *ngFor="let ch of channelsList" class="camp-ch-strip-item">
+        <div class="camp-ch-strip-head">
+          <span class="camp-ch-strip-icon" [style.background]="channelMeta[ch.key].bg" [style.color]="channelMeta[ch.key].color">
+            {{ channelMeta[ch.key].icon }}
+          </span>
+          <span class="camp-ch-strip-name">{{ channelMeta[ch.key].label }}</span>
+          <span class="camp-ch-strip-trend">{{ ch.trend }}</span>
+        </div>
+        <div class="camp-ch-strip-bar">
+          <div class="camp-ch-strip-fill" [style.width.%]="ch.pct" [style.background]="channelMeta[ch.key].color"></div>
+        </div>
+        <span class="camp-ch-strip-pct">{{ ch.pct }}% of outreach</span>
+      </div>
+    </div>
+
+    <!-- Analytics Charts Row -->
+    <div class="camp-analytics-row">
+      <div class="camp-chart-card">
+        <div class="camp-card-head">
+          <h3>Campaign performance</h3>
+          <span class="camp-live-badge">Live</span>
+        </div>
+        <div class="camp-chart-wrap">
+          <canvas id="campPerfChart"></canvas>
+        </div>
+      </div>
+      <div class="camp-chart-card">
+        <div class="camp-card-head">
+          <h3>Channel mix</h3>
+        </div>
+        <div class="camp-chart-wrap donut">
+          <canvas id="campChannelChart"></canvas>
+        </div>
+      </div>
+      <div class="camp-ai-panel">
+        <div class="camp-card-head">
+          <h3>AI suggestions</h3>
+        </div>
+        <div class="camp-ai-list">
+          <div *ngFor="let item of aiSuggestions" [class]="'camp-ai-item ' + item.color">
+            <span class="camp-ai-tag">{{ item.tag }}</span>
+            <p>{{ item.text }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Table & Aside Grid -->
+    <div class="camp-main-grid">
+      <!-- Primary Campaign list -->
+      <div class="camp-primary">
+        <div class="campaigns-controls">
+          <div class="search-bar-wrapper">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" class="search-bar" placeholder="Search campaigns, HCPs, journeys..." [value]="searchQuery" (input)="onSearch($event)" />
+          </div>
+          <div class="filter-tabs">
+            <button type="button" class="filter-tab" [class.active]="currentFilter === 'all'" (click)="setFilter('all')">All</button>
+            <button type="button" class="filter-tab" [class.active]="currentFilter === 'active'" (click)="setFilter('active')">Active</button>
+            <button type="button" class="filter-tab" [class.active]="currentFilter === 'scheduled'" (click)="setFilter('scheduled')">Scheduled</button>
+            <button type="button" class="filter-tab" [class.active]="currentFilter === 'paused'" (click)="setFilter('paused')">Inactive</button>
+            <button type="button" class="filter-tab" [class.active]="currentFilter === 'completed'" (click)="setFilter('completed')">Completed</button>
+          </div>
+        </div>
+
+        <div class="campaigns-table-wrapper">
+          <div class="data-table">
+            <table class="campaign-data-table">
+              <thead>
+                <tr>
+                  <th class="col-check">
+                    <input type="checkbox" class="select-all" [checked]="isAllSelected()" (change)="toggleSelectAll($event)" aria-label="Select all" />
+                  </th>
+                  <th class="col-name sortable" (click)="toggleSort('name')">
+                    Campaign Name
+                    <span *ngIf="sortKey === 'name'">{{ sortDir === 'asc' ? '↑' : '↓' }}</span>
+                  </th>
+                  <th class="col-hcp sortable" (click)="toggleSort('hcp')">
+                    HCP Count
+                    <span *ngIf="sortKey === 'hcp'">{{ sortDir === 'asc' ? '↑' : '↓' }}</span>
+                  </th>
+                  <th class="col-date sortable" (click)="toggleSort('date')">
+                    Start Date
+                    <span *ngIf="sortKey === 'date'">{{ sortDir === 'asc' ? '↑' : '↓' }}</span>
+                  </th>
+                  <th class="col-type">Type</th>
+                  <th class="col-status">Status</th>
+                  <th class="col-progress">Progress</th>
+                  <th class="col-rate">Engagement</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let c of pagedCampaigns; let idx = index" class="campaign-row" [style.--row-index]="idx">
+                  <td class="col-check">
+                    <input type="checkbox" class="row-select" [checked]="isRowSelected(c.id)" (change)="toggleRowSelect($event, c.id)" />
+                  </td>
+                  <td class="col-name">
+                    <div class="campaign-name-cell">
+                      <div class="campaign-avatar" [style.background]="'linear-gradient(135deg,' + c.color + ',' + adjustBrightness(c.color, -25) + ')'">
+                        {{ c.name.charAt(0) }}
+                      </div>
+                      <div class="campaign-info">
+                        <div class="campaign-name">
+                          {{ c.name }}
+                          <span class="camp-journey-badge" *ngIf="hasCampaignJourney(c.id)" title="Journey configured">Journey</span>
+                        </div>
+                        <div class="campaign-meta">{{ c.type }} · {{ c.calls.toLocaleString() }} calls</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="col-hcp">
+                    <strong>{{ getHcpCount(c).toLocaleString() }}</strong>
+                  </td>
+                  <td class="col-date">{{ c.startDate }}</td>
+                  <td class="col-type">
+                    <span class="type-badge" [class.blast]="c.type === 'Voice Blast'" [class.inbound]="c.type === 'Inbound'">
+                      {{ c.type }}
+                    </span>
+                  </td>
+                  <td class="col-status">
+                    <span class="status-badge" [class.active]="c.status === 'active'" [class.scheduled]="c.status === 'scheduled'"
+                          [class.completed]="c.status === 'completed'" [class.paused]="c.status === 'paused'">
+                      {{ c.status === 'paused' ? 'Inactive' : c.status.charAt(0).toUpperCase() + c.status.slice(1) }}
+                    </span>
+                  </td>
+                  <td class="col-progress">
+                    <div class="progress-cell">
+                      <div class="progress-bar">
+                        <div class="progress-fill" [style.width.%]="c.progress" [style.background]="c.color"></div>
+                      </div>
+                      <span class="progress-text">{{ c.progress }}%</span>
+                    </div>
+                  </td>
+                  <td class="col-rate">
+                    <strong>{{ c.rate }}</strong>
+                  </td>
+                  <td class="col-actions">
+                    <div class="camp-action-group">
+                      <button type="button" class="camp-action-btn view" (click)="viewCampaign(c.id)" title="View campaign & journey">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span>View</span>
+                      </button>
+                      <button type="button" class="camp-action-btn journey" (click)="createJourney(c.id)" title="Create Journey">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h8M8 18h5M14 6l4 12"/>
+                        </svg>
+                        <span>Journey</span>
+                      </button>
+                      <button type="button" class="camp-action-btn stop" *ngIf="c.status === 'active'" (click)="stopCampaign(c.id)" title="Stop">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+                        </svg>
+                        <span>Stop</span>
+                      </button>
+                      <button type="button" class="camp-action-btn delete" (click)="deleteCampaign(c.id)" title="Delete">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="pagedCampaigns.length === 0">
+                  <td colspan="9" style="padding: 0;">
+                    <div class="camp-empty-state-wrap">
+                      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        <line x1="8" y1="11" x2="14" y2="11"/>
+                      </svg>
+                      <h4>No campaigns found</h4>
+                      <p>Try adjusting your search query or reset active filters.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pagination Section -->
+        <div class="pagination-section">
+          <div class="pagination-info">
+            <span>Showing <strong>{{ paginationStart }}</strong> to <strong>{{ paginationEnd }}</strong> of <strong>{{ filteredCampaignsList.length }}</strong> entries</span>
+            <label class="pagination-entries-label">Entries per page
+              <select class="pagination-select" (change)="changePageSize($event)">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+            </label>
+          </div>
+          <div class="pagination-controls">
+            <button type="button" class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()">Previous</button>
+            <span class="pagination-numbers">
+              <button type="button" *ngFor="let p of pageNumbers" class="pagination-number" [class.active]="p === currentPage" (click)="goToPage(p)">
+                {{ p }}
+              </button>
+            </span>
+            <button type="button" class="pagination-btn" [disabled]="currentPage === totalFilteredPages" (click)="nextPage()">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Aside Panel -->
+      <aside class="camp-aside">
+        <div class="camp-aside-card">
+          <div class="camp-card-head">
+            <h3>Live activity</h3>
+          </div>
+          <div class="camp-activity-feed">
+            <div *ngFor="let act of activities" class="camp-activity-item">
+              <span class="camp-activity-icon">{{ act.icon }}</span>
+              <div>
+                <p [innerHTML]="act.text"></p>
+                <time>{{ act.time }}</time>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="camp-aside-card">
+          <div class="camp-card-head">
+            <h3>Quick actions</h3>
+          </div>
+          <div class="camp-quick-actions">
+            <button type="button" class="camp-quick-btn" (click)="showNewCampaignModal()">+ New Campaign</button>
+            <button type="button" class="camp-quick-btn" (click)="openJourneyBuilder()">Create Journey</button>
+            <button type="button" class="camp-quick-btn" routerLink="/calendar">Open Calendar</button>
+            <button type="button" class="camp-quick-btn" routerLink="/resources">Resources</button>
+          </div>
+        </div>
+
+        <div class="camp-aside-card camp-journey-health">
+          <div class="camp-card-head">
+            <h3>Journey health</h3>
+            <span class="camp-health-score">{{ journeyHealthScore }}%</span>
+          </div>
+          <div class="camp-health-bars">
+            <div class="camp-health-row">
+              <div class="camp-health-row-head">
+                <span>Journeys built</span>
+                <strong>{{ journeyHealthScore }}%</strong>
+              </div>
+              <div class="camp-health-bar">
+                <div class="camp-health-fill" style="background:#18A9E5" [style.width.%]="journeyHealthScore"></div>
+              </div>
+            </div>
+            <div class="camp-health-row">
+              <div class="camp-health-row-head">
+                <span>Active outreach</span>
+                <strong>{{ activeOutreachPercent }}%</strong>
+              </div>
+              <div class="camp-health-bar">
+                <div class="camp-health-fill" style="background:#10b981" [style.width.%]="activeOutreachPercent"></div>
+              </div>
+            </div>
+            <div class="camp-health-row">
+              <div class="camp-health-row-head">
+                <span>Template coverage</span>
+                <strong>78%</strong>
+              </div>
+              <div class="camp-health-bar">
+                <div class="camp-health-fill" style="background:#8b5cf6" style="width:78%"></div>
+              </div>
+            </div>
+          </div>
+          <p class="camp-health-tip">Campaigns with journeys convert 2.4× better.</p>
+        </div>
+
+        <div class="camp-aside-card">
+          <div class="camp-card-head">
+            <h3>Top performing</h3>
+          </div>
+          <div class="camp-top-list">
+            <button type="button" *ngFor="let c of topPerformingCampaigns; let i = index" class="camp-top-item" (click)="viewCampaign(c.id)">
+              <span class="camp-top-rank">#{{ i + 1 }}</span>
+              <div class="camp-top-info">
+                <strong>{{ c.name }}</strong>
+                <span>{{ c.rate }} · {{ getHcpCount(c).toLocaleString() }} HCPs</span>
+              </div>
+              <span class="camp-top-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================
+     OVERLAYS AND MODALS (No *ngIf for transitions)
+     ============================================= -->
+
+<!-- Campaign Filter Drawer -->
+<div class="camp-drawer-overlay" [class.show]="isFilterDrawerOpen" (click)="$event.target === $event.currentTarget && closeFilterDrawer()">
+  <div class="camp-drawer">
+    <div class="camp-drawer-head">
+      <h3>Advanced filters</h3>
+      <button type="button" class="modal-close" (click)="closeFilterDrawer()" aria-label="Close">&times;</button>
+    </div>
+    <div class="camp-drawer-body">
+      <div class="form-group">
+        <label class="form-label">Campaign type</label>
+        <select class="form-select" [(ngModel)]="advancedFilters.type">
+          <option value="">All types</option>
+          <option value="Outbound">Outbound</option>
+          <option value="Inbound">Inbound</option>
+          <option value="Voice Blast">Voice Blast</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-top: 14px;">
+        <label class="form-label">Min HCP count</label>
+        <input type="number" class="form-input" [(ngModel)]="advancedFilters.minHcp" placeholder="0" />
+      </div>
+      <div class="form-group" style="margin-top: 14px;">
+        <label class="form-label">Date range</label>
+        <input type="date" class="form-input" [(ngModel)]="advancedFilters.dateFrom" />
+        <input type="date" class="form-input" [(ngModel)]="advancedFilters.dateTo" style="margin-top:8px" />
+      </div>
+    </div>
+    <div class="camp-drawer-foot">
+      <button type="button" class="btn-secondary" (click)="resetFilters()">Reset</button>
+      <button type="button" class="camp-btn-primary" (click)="applyFilters()">Apply filters</button>
+    </div>
+  </div>
+</div>
+
+<!-- Campaign Journey View Modal -->
+<div class="camp-view-overlay" [class.show]="isCampaignViewOpen" (click)="$event.target === $event.currentTarget && closeCampaignView()">
+  <div class="camp-view-modal">
+    <header class="camp-view-header">
+      <div class="camp-view-hero" *ngIf="viewingCampaign">
+        <div class="camp-view-avatar" [style.background]="'linear-gradient(135deg,' + viewingCampaign.color + ',' + adjustBrightness(viewingCampaign.color, -20) + ')'">
+          {{ viewingCampaign.name.charAt(0) }}
+        </div>
+        <div>
+          <span class="camp-view-eyebrow">{{ viewingCampaign.type }} campaign</span>
+          <h2 class="camp-view-title">{{ viewingCampaign.name }}</h2>
+          <div class="camp-view-tags">
+            <span class="status-badge" [class.active]="viewingCampaign.status === 'active'" [class.paused]="viewingCampaign.status === 'paused'">
+              {{ viewingCampaign.status === 'paused' ? 'Inactive' : viewingCampaign.status.charAt(0).toUpperCase() + viewingCampaign.status.slice(1) }}
+            </span>
+            <span class="camp-view-tag">Start {{ viewingCampaign.startDate }}</span>
+            <span class="camp-view-tag journey" *ngIf="hasCampaignJourney(viewingCampaign.id)">Journey active</span>
+            <span class="camp-view-tag muted" *ngIf="!hasCampaignJourney(viewingCampaign.id)">No journey yet</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="camp-view-close" (click)="closeCampaignView()" aria-label="Close">&times;</button>
+    </header>
+
+    <div class="camp-view-stats" *ngIf="viewingCampaign">
+      <div class="camp-view-stat">
+        <span class="camp-view-stat-val">{{ getHcpCount(viewingCampaign).toLocaleString() }}</span>
+        <span class="camp-view-stat-lbl">HCP reach</span>
+      </div>
+      <div class="camp-view-stat">
+        <span class="camp-view-stat-val">{{ viewingCampaign.progress }}%</span>
+        <span class="camp-view-stat-lbl">Progress</span>
+      </div>
+      <div class="camp-view-stat">
+        <span class="camp-view-stat-val">{{ viewingCampaign.rate }}</span>
+        <span class="camp-view-stat-lbl">Engagement</span>
+      </div>
+      <div class="camp-view-stat">
+        <span class="camp-view-stat-val">{{ viewingCampaign.calls.toLocaleString() }}</span>
+        <span class="camp-view-stat-lbl">Calls</span>
+      </div>
+      <div class="camp-view-stat accent">
+        <span class="camp-view-stat-val">{{ viewJourneySteps.length }}</span>
+        <span class="camp-view-stat-lbl">Journey steps</span>
+      </div>
+    </div>
+
+    <div class="camp-view-body">
+      <div class="camp-view-timeline-wrap">
+        <h3 class="camp-view-section-title">Omnichannel journey workflow</h3>
+        <div class="camp-view-timeline">
+          <div class="camp-view-empty" *ngIf="!viewJourneySteps.length && viewingCampaign">
+            <div class="camp-view-empty-icon">🛤️</div>
+            <h4>No journey configured yet</h4>
+            <p>Build an omnichannel workflow with Email, SMS, WhatsApp, conditionals, and reminders.</p>
+            <button type="button" class="camp-btn-primary" (click)="createJourney(viewingCampaign.id); closeCampaignView()">Create journey</button>
+          </div>
+          <div *ngIf="viewJourneySteps.length && viewingCampaign">
+            <div class="camp-view-flow-start">
+              <span class="camp-view-flow-start-icon">▶</span>
+              <span>Journey start</span>
+              <span class="camp-view-flow-audience">{{ getHcpCount(viewingCampaign).toLocaleString() }} HCPs</span>
+            </div>
+            <div *ngFor="let step of viewJourneySteps; let i = index" class="camp-view-step"
+                 [class.conditional]="step.type === 'conditional'" [class.reminder]="step.type === 'reminder'">
+              <div class="camp-view-step-rail">
+                <span class="camp-view-step-num">{{ i + 1 }}</span>
+                <span class="camp-view-step-line" *ngIf="i < viewJourneySteps.length - 1"></span>
+              </div>
+              <div class="camp-view-step-card" [style.--step-color]="channelMeta[step.channel]?.color || '#18A9E5'">
+                <div class="camp-view-step-head">
+                  <span class="camp-view-step-icon" [style.background]="channelMeta[step.channel]?.bg || 'rgba(0,0,0,0.05)'">
+                    {{ channelMeta[step.channel]?.icon || '?' }}
+                  </span>
+                  <div>
+                    <span class="camp-view-step-type">
+                      {{ step.type === 'conditional' ? 'Conditional' : step.type === 'reminder' ? 'Reminder' : channelMeta[step.channel]?.label }}
+                    </span>
+                    <h4 class="camp-view-step-title">{{ step.template || 'Template not set' }}</h4>
+                  </div>
+                  <span class="camp-view-step-delay">{{ durationLabel(step.duration) }}</span>
+                </div>
+                <p class="camp-view-step-desc" *ngIf="step.desc">{{ step.desc }}</p>
+                <div class="camp-view-step-extra" *ngIf="step.type === 'conditional' && step.condition">
+                  <span class="camp-view-step-extra-lbl">Logic</span>{{ step.condition }}
+                </div>
+                <div class="camp-view-step-extra" *ngIf="step.type === 'reminder' && step.reminder">
+                  <span class="camp-view-step-extra-lbl">Reminder</span>{{ step.reminder }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="camp-view-sidebar">
+        <div class="camp-view-channel-mix" *ngIf="viewJourneySteps.length">
+          <h4>Channels in workflow</h4>
+          <div class="camp-view-chips">
+            <span class="camp-view-chip" style="background:rgba(24,169,229,0.12);color:#18A9E5">✉ Email</span>
+            <span class="camp-view-chip" style="background:rgba(139,92,246,0.12);color:#8b5cf6">💬 SMS</span>
+            <span class="camp-view-chip" style="background:rgba(16,185,129,0.12);color:#10b981">📱 WhatsApp</span>
+            <span class="camp-view-chip" style="background:rgba(244,197,66,0.15);color:#F4C542">📞 Telecall</span>
+          </div>
+        </div>
+        <div class="camp-view-meta" *ngIf="viewJourneySteps.length">
+          <h4>Journey summary</h4>
+          <ul class="camp-view-meta-list">
+            <li><strong>Total steps</strong><span>{{ viewJourneySteps.length }}</span></li>
+            <li><strong>Est. duration</strong><span>~{{ viewJourneySteps.length * 3 }} days</span></li>
+            <li><strong>Conditionals</strong><span>2</span></li>
+            <li><strong>Reminders</strong><span>1</span></li>
+          </ul>
+        </div>
+        <div class="camp-view-meta" *ngIf="!viewJourneySteps.length">
+          <p class="camp-view-meta-empty">Summary appears after you build a journey.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="camp-view-footer" *ngIf="viewingCampaign">
+      <button type="button" class="btn-secondary" (click)="closeCampaignView()">Close</button>
+      <button type="button" class="camp-btn-primary" (click)="createJourney(viewingCampaign.id); closeCampaignView()">Edit journey</button>
+    </footer>
+  </div>
+</div>
+
+<!-- Journey Builder Overlay -->
+<div class="journey-overlay" [class.show]="isJourneyBuilderOpen">
+  <div class="journey-builder">
+    <header class="journey-header">
+      <div>
+        <button type="button" class="journey-back" (click)="closeJourneyBuilder()">&larr; Back to campaigns</button>
+        <h2 class="journey-title">Create Journey</h2>
+        <p class="journey-subtitle">Design your omnichannel HCP engagement workflow</p>
+      </div>
+      <div class="journey-header-actions">
+        <button type="button" class="btn-secondary" (click)="saveJourneyDraft()">Save draft</button>
+        <button type="button" class="camp-btn-primary" (click)="submitJourney()">Submit journey</button>
+      </div>
+    </header>
+
+    <div class="journey-body">
+      <div class="journey-flow-panel">
+        <div class="journey-flow-canvas">
+          <div class="journey-node start-node">
+            <span class="journey-node-icon">▶</span>
+            <span>Journey start</span>
+          </div>
+          <div class="journey-connector"></div>
+
+          <div *ngIf="!journeyState.steps.length" class="journey-flow-hint">
+            <p>Add channels below to build your journey sequence.</p>
+          </div>
+
+          <div *ngFor="let s of journeyState.steps; let i = index" style="display:flex;flex-direction:column;align-items:center;width:100%;">
+            <div class="journey-connector" *ngIf="i > 0"></div>
+            <button type="button" class="journey-node" [class.active]="s.id === journeyState.selectedStepId" (click)="selectJourneyStep(s.id)">
+              <span class="journey-node-num">Step {{ i + 1 }}</span>
+              <span class="journey-node-type">
+                {{ s.type === 'conditional' ? 'Conditional' : s.type === 'reminder' ? 'Reminder' : channelMeta[s.channel]?.label }}
+              </span>
+              <span class="journey-node-meta">{{ s.template || 'Configure template' }}</span>
+            </button>
+          </div>
+
+          <div class="journey-connector" *ngIf="journeyState.steps.length"></div>
+          <div class="journey-flow-actions">
+            <button type="button" class="camp-btn-outline-sm" (click)="addJourneyChannel()">+ Add channel</button>
+            <button type="button" class="camp-btn-outline-sm gold" (click)="addConditionalChannel()">+ Add conditional channel</button>
+            <button type="button" class="camp-btn-outline-sm" (click)="addReminderChannel()">+ Add reminder</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="journey-config-panel">
+        <div class="journey-config-empty" *ngIf="!journeyState.selectedStepId">
+          <p>Select a step in the flow or add a new channel to configure it.</p>
+        </div>
+        <div class="journey-config-form" *ngIf="selectedStep">
+          <h3 class="journey-config-title">
+            {{ selectedStep.type === 'conditional' ? 'Conditional channel' : selectedStep.type === 'reminder' ? 'Reminder channel' : 'Channel settings' }}
+          </h3>
+
+          <div class="form-group">
+            <label class="form-label">Channel type</label>
+            <div class="journey-channel-grid">
+              <button type="button" class="journey-channel-card" [class.active]="selectedStep.channel === 'email'" (click)="selectJourneyChannel('email')">
+                <span class="journey-ch-icon">✉</span><span>Email</span>
+              </button>
+              <button type="button" class="journey-channel-card" [class.active]="selectedStep.channel === 'sms'" (click)="selectJourneyChannel('sms')">
+                <span class="journey-ch-icon">💬</span><span>SMS</span>
+              </button>
+              <button type="button" class="journey-channel-card" [class.active]="selectedStep.channel === 'whatsapp'" (click)="selectJourneyChannel('whatsapp')">
+                <span class="journey-ch-icon">📱</span><span>WhatsApp</span>
+              </button>
+              <button type="button" class="journey-channel-card" [class.active]="selectedStep.channel === 'telecall'" (click)="selectJourneyChannel('telecall')">
+                <span class="journey-ch-icon">📞</span><span>Telecall</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label class="form-label">Template</label>
+            <select class="form-select" [(ngModel)]="selectedStep.template">
+              <option value="">Select template...</option>
+              <option value="HCP Introduction Email">HCP Introduction Email</option>
+              <option value="Sample Request Follow-up">Sample Request Follow-up</option>
+              <option value="Webinar Reminder SMS">Webinar Reminder SMS</option>
+              <option value="WhatsApp Sample Flow">WhatsApp Sample Flow</option>
+              <option value="Telecall Outreach Script">Telecall Outreach Script</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label class="form-label">Duration / delay</label>
+            <select class="form-select" [(ngModel)]="selectedStep.duration">
+              <option value="0">Immediately</option>
+              <option value="1">After 1 day</option>
+              <option value="3">After 3 days</option>
+              <option value="7">After 7 days</option>
+              <option value="14">After 14 days</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;" *ngIf="selectedStep.type === 'conditional'">
+            <label class="form-label">Conditional logic</label>
+            <select class="form-select" [(ngModel)]="selectedStep.condition">
+              <option value="">Select condition...</option>
+              <option value="If email opened">If email opened</option>
+              <option value="If email not opened">If email not opened</option>
+              <option value="If link clicked">If link clicked</option>
+              <option value="If no response in 48h">If no response in 48h</option>
+              <option value="If HCP inactive 30 days">If HCP inactive 30 days</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;" *ngIf="selectedStep.type === 'reminder'">
+            <label class="form-label">Reminder type</label>
+            <select class="form-select" [(ngModel)]="selectedStep.reminder">
+              <option value="">Select reminder...</option>
+              <option value="Gentle follow-up">Gentle follow-up</option>
+              <option value="Final reminder">Final reminder</option>
+              <option value="Escalation to rep">Escalation to rep</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" [(ngModel)]="selectedStep.desc" rows="3" placeholder="Optional notes for this step"></textarea>
+          </div>
+
+          <button type="button" class="btn-secondary camp-btn-danger-outline" style="margin-top: 20px; width: 100%;" (click)="removeSelectedJourneyStep()">
+            Remove this step
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- New Campaign Modal Wizard Overlay -->
+<div class="modal-overlay" [class.show]="isNewCampaignModalOpen" (click)="$event.target === $event.currentTarget && hideNewCampaignModal()">
+  <div class="modal" id="campaignModal" style="width: 100%; max-width: 680px; margin: 30px auto; background: #fff; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.12); overflow: hidden;">
+    <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; padding: 20px 24px; border-bottom: 1px solid #E2E8F0;">
+      <div>
+        <h2 class="modal-title" style="font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:#0B1E33;margin:0;">Create New Campaign</h2>
+        <p class="modal-subtitle" style="font-size:12px;color:#64748B;margin:4px 0 0;">Set up your voice campaign in minutes</p>
+      </div>
+      <button class="modal-close" style="font-size:22px;color:#64748B;background:none;border:none;cursor:pointer;" (click)="hideNewCampaignModal()">
+        &times;
+      </button>
+    </div>
+
+    <!-- Wizard indicators (using correct completed / active states) -->
+    <div class="modal-steps" style="display:flex; justify-content:space-between; padding: 18px 24px; background: #F8FBFD; border-bottom: 1px solid #E2E8F0;">
+      <div class="step" [class.active]="currentWizardStep === 1" [class.completed]="currentWizardStep > 1">
+        <div class="step-num">1</div>
+        <span>Basic Info</span>
+      </div>
+      <div class="step-line" style="flex:1;height:2px;background:#E2E8F0;margin:0 12px;align-self:center;"></div>
+      <div class="step" [class.active]="currentWizardStep === 2" [class.completed]="currentWizardStep > 2">
+        <div class="step-num">2</div>
+        <span>Contacts</span>
+      </div>
+      <div class="step-line" style="flex:1;height:2px;background:#E2E8F0;margin:0 12px;align-self:center;"></div>
+      <div class="step" [class.active]="currentWizardStep === 3" [class.completed]="currentWizardStep > 3">
+        <div class="step-num">3</div>
+        <span>Script</span>
+      </div>
+      <div class="step-line" style="flex:1;height:2px;background:#E2E8F0;margin:0 12px;align-self:center;"></div>
+      <div class="step" [class.active]="currentWizardStep === 4" [class.completed]="currentWizardStep > 4">
+        <div class="step-num">4</div>
+        <span>Schedule</span>
+      </div>
+    </div>
+
+    <div class="modal-body" style="padding: 24px; max-height: 480px; overflow-y: auto; display:block; position:relative;">
+      <!-- Step 1 -->
+      <div class="modal-step-content" [class.active]="currentWizardStep === 1">
+        <div class="form-group">
+          <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Campaign Name</label>
+          <input type="text" class="form-input" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;" [(ngModel)]="wizardData.name" placeholder="e.g. Summer Outreach 2025" />
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Campaign Type</label>
+          <div class="type-selector" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div class="type-option" [class.selected]="wizardData.type === 'Outbound'" (click)="selectWizardType('Outbound')"
+                 style="border:1.5px solid #E2E8F0;border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:all 0.2s;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin:0 auto 6px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <div style="font-weight:700;font-size:13px;color:#0B1E33;">Outbound</div>
+              <small style="font-size:11px;color:#64748B;display:block;margin-top:2px;">Make calls to contacts</small>
+            </div>
+            <div class="type-option" [class.selected]="wizardData.type === 'Inbound'" (click)="selectWizardType('Inbound')"
+                 style="border:1.5px solid #E2E8F0;border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:all 0.2s;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin:0 auto 6px;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <div style="font-weight:700;font-size:13px;color:#0B1E33;">Inbound</div>
+              <small style="font-size:11px;color:#64748B;display:block;margin-top:2px;">Receive & route calls</small>
+            </div>
+            <div class="type-option" [class.selected]="wizardData.type === 'Voice Blast'" (click)="selectWizardType('Voice Blast')"
+                 style="border:1.5px solid #E2E8F0;border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:all 0.2s;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin:0 auto 6px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <div style="font-weight:700;font-size:13px;color:#0B1E33;">Voice Blast</div>
+              <small style="font-size:11px;color:#64748B;display:block;margin-top:2px;">Automated drops</small>
+            </div>
+          </div>
+        </div>
+        <div class="form-row" style="display:flex;gap:16px;margin-top:16px;">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Caller ID</label>
+            <input type="text" class="form-input" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;" [(ngModel)]="wizardData.callerId" placeholder="+91 98000 00000" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Time Zone</label>
+            <select class="form-select" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;background:#fff;" [(ngModel)]="wizardData.timeZone">
+              <option value="IST (UTC+5:30)">IST (UTC+5:30)</option>
+              <option value="PST (UTC-8)">PST (UTC-8)</option>
+              <option value="EST (UTC-5)">EST (UTC-5)</option>
+              <option value="GMT (UTC+0)">GMT (UTC+0)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="modal-step-content" [class.active]="currentWizardStep === 2">
+        <div class="upload-zone" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #18A9E5;background:#F8FBFD;border-radius:12px;padding:36px 20px;text-align:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#18A9E5" stroke-width="1.5" style="margin-bottom:12px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p class="upload-text" style="font-weight:600;color:#334155;margin:0 0 4px;">Drag & drop CSV file here</p>
+          <small style="color:#64748B;font-size:12px;">or</small>
+          <button type="button" class="btn-secondary" style="font-size:13px;margin-top:10px;padding:6px 16px;">Browse File</button>
+        </div>
+        <p class="or-text" style="text-align:center;color:#94A3B8;font-size:12px;margin:16px 0;text-transform:uppercase;letter-spacing:0.04em;">— or select from existing lists —</p>
+        <div class="existing-lists" style="display:grid;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;border:1.5px solid #E2E8F0;border-radius:8px;padding:12px;background:#fff;">
+            <input type="checkbox" id="list-1" checked style="width:16px;height:16px;" />
+            <label for="list-1" style="font-weight:600;color:#0B1E33;cursor:pointer;">Cardiology Tier-1 HCP Cohort (2,410 contacts)</label>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;border:1.5px solid #E2E8F0;border-radius:8px;padding:12px;background:#fff;">
+            <input type="checkbox" id="list-2" style="width:16px;height:16px;" />
+            <label for="list-2" style="font-weight:600;color:#0B1E33;cursor:pointer;">Oncology Advisory Panel (2,874 contacts)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="modal-step-content" [class.active]="currentWizardStep === 3">
+        <div class="form-group">
+          <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Select Script Template</label>
+          <select class="form-select" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;background:#fff;" [(ngModel)]="wizardData.scriptTemplate" (change)="onScriptTemplateChange()">
+            <option value="">Choose a template...</option>
+            <option value="Sales Introduction">Sales Introduction</option>
+            <option value="Follow-up Call">Follow-up Call</option>
+            <option value="Survey Script">Survey Script</option>
+            <option value="Appointment Reminder">Appointment Reminder</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Script Content</label>
+          <textarea class="form-textarea" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;" rows="5" [(ngModel)]="wizardData.scriptContent" placeholder="Hello, this is {agent_name} from VOICE. I'm calling regarding..."></textarea>
+        </div>
+        <div class="script-tags" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+          <span class="script-tag" style="background:#F1F5F9;border:1px solid #E2E8F0;padding:4px 8px;border-radius:4px;font-size:11px;font-family:monospace;color:#475569;">&#123;contact_name&#125;</span>
+          <span class="script-tag" style="background:#F1F5F9;border:1px solid #E2E8F0;padding:4px 8px;border-radius:4px;font-size:11px;font-family:monospace;color:#475569;">&#123;agent_name&#125;</span>
+          <span class="script-tag" style="background:#F1F5F9;border:1px solid #E2E8F0;padding:4px 8px;border-radius:4px;font-size:11px;font-family:monospace;color:#475569;">&#123;company&#125;</span>
+          <span class="script-tag" style="background:#F1F5F9;border:1px solid #E2E8F0;padding:4px 8px;border-radius:4px;font-size:11px;font-family:monospace;color:#475569;">&#123;callback_number&#125;</span>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="modal-step-content" [class.active]="currentWizardStep === 4">
+        <div class="form-row" style="display:flex;gap:16px;">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Start Date</label>
+            <input type="date" class="form-input" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;" [(ngModel)]="wizardData.startDate" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">End Date</label>
+            <input type="date" class="form-input" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;" [(ngModel)]="wizardData.endDate" />
+          </div>
+        </div>
+        <div class="form-row" style="display:flex;gap:16px;margin-top:16px;">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Call Hours From</label>
+            <input type="time" class="form-input" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;" [(ngModel)]="wizardData.timeFrom" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Call Hours To</label>
+            <input type="time" class="form-input" style="width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;" [(ngModel)]="wizardData.timeTo" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label class="form-label" style="font-weight:600;color:#334155;margin-bottom:6px;display:block;">Calls Per Minute</label>
+          <div class="slider-wrapper" style="display:flex;align-items:center;gap:12px;">
+            <input type="range" class="form-slider" style="flex:1;" min="1" max="100" [(ngModel)]="wizardData.cpm"
+                   [style.background]="'linear-gradient(to right, var(--primary) 0%, var(--primary) ' + ((wizardData.cpm - 1) / 99) * 100 + '%, var(--surface-2) ' + ((wizardData.cpm - 1) / 99) * 100 + '%, var(--surface-2) 100%)'" />
+            <span class="slider-value" style="font-weight:700;font-size:14px;color:#18A9E5;min-width:24px;">{{ wizardData.cpm }}</span>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label class="form-label form-label-row" style="display:flex;justify-content:space-between;align-items:center;font-weight:600;color:#334155;">
+            Enable Retry
+            <div class="toggle-switch" [class.on]="wizardData.retryEnabled" (click)="wizardData.retryEnabled = !wizardData.retryEnabled">
+              <div class="toggle-knob"></div>
+            </div>
+          </label>
+        </div>
+        <div class="launch-summary" style="margin-top:18px;background:#F8FBFD;border:1px solid #D8E6EF;border-radius:8px;padding:12px 16px;">
+          <div class="launch-sum-row" style="display:flex;justify-content:space-between;font-size:12px;color:#64748B;padding:4px 0;"><span style="font-weight:500;">Campaign</span><strong style="color:#0B1E33;">{{ wizardData.name || '?' }}</strong></div>
+          <div class="launch-sum-row" style="display:flex;justify-content:space-between;font-size:12px;color:#64748B;padding:4px 0;"><span style="font-weight:500;">Type</span><strong style="color:#0B1E33;">{{ wizardData.type }}</strong></div>
+          <div class="launch-sum-row" style="display:flex;justify-content:space-between;font-size:12px;color:#64748B;padding:4px 0;"><span style="font-weight:500;">Contacts</span><strong style="color:#0B1E33;">5,284 HCPs</strong></div>
+          <div class="launch-sum-row" style="display:flex;justify-content:space-between;font-size:12px;color:#64748B;padding:4px 0;"><span style="font-weight:500;">Est. Duration</span><strong style="color:#0B1E33;">~2.9 hours</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center; padding: 18px 24px; border-top: 1px solid #E2E8F0; background: #F8FBFD;">
+      <button type="button" class="btn-secondary" style="padding: 10px 18px; border-radius: 8px; display:flex; align-items:center;" *ngIf="currentWizardStep > 1" (click)="modalBack()">
+        &larr; Back
+      </button>
+      <div style="display:flex; gap:12px; margin-left:auto;">
+        <button type="button" class="btn-secondary" style="padding: 10px 18px; border-radius: 8px;" (click)="hideNewCampaignModal()">Cancel</button>
+        <button type="button" class="camp-btn-primary" style="padding: 10px 20px; border-radius: 8px;" (click)="modalNext()">
+          {{ currentWizardStep === 4 ? '🚀 Launch Campaign' : 'Continue →' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Toast Container -->
+<div class="toast-container" id="toastContainer" style="position:fixed; bottom:24px; right:24px; display:flex; flex-direction:column; gap:10px; z-index:9999;">
+  <div *ngFor="let t of toasts" class="toast toast-{{t.type}}" [class.out]="t.out"
+       style="display:flex; align-items:flex-start; gap:12px; padding:14px 18px; border-radius:10px; background:#fff; border:1px solid #D8E6EF; box-shadow:0 10px 30px rgba(0,0,0,0.08); width:320px; transition:all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); position:relative; overflow:hidden;">
+    <span class="toast-icon" style="font-size:18px;">
+      {{ t.type === 'success' ? '✅' : t.type === 'warning' ? '⚠️' : t.type === 'error' ? '❌' : 'ℹ️' }}
+    </span>
+    <div class="toast-msg" style="flex:1;">
+      <div class="toast-title" style="font-weight:700; font-size:13.5px; color:#0B1E33;">{{ t.title }}</div>
+      <div class="toast-body" style="font-size:12px; color:#64748B; margin-top:3px; line-height:1.4;">{{ t.body }}</div>
+    </div>
+    <button type="button" style="background:none; border:none; cursor:pointer; font-size:16px; color:#94A3B8; padding:0 2px;" (click)="dismissToast(t.id)">&times;</button>
+    <div class="toast-progress-bar" style="position:absolute; bottom:0; left:0; height:3px; width:100%; animation:toastProgress 4000ms linear forwards;"
+         [style.background]="t.type === 'success' ? '#10b981' : t.type === 'warning' ? '#f59e0b' : t.type === 'error' ? '#f87171' : '#18A9E5'"></div>
+  </div>
+</div>
