@@ -6,10 +6,10 @@
           <path d="M18 24 C18 13 27 4 38 4 H82 C93 4 102 13 102 24 V64 C102 75 93 84 82 84 H48 C42 84 32 93 27 99 C25.5 100.8 24.5 99.8 25 97 L27 84 C22 84 18 80 18 75 Z" fill="url(#bubbleGrad)"/>
           <defs>
             <linearGradient id="bubbleGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#18A9E5"/>
-              <stop offset="50%" stop-color="#18A9E5"/>
-              <stop offset="50%" stop-color="#F4C542"/>
-              <stop offset="100%" stop-color="#EAA115"/>
+              <stop offset="0%" stop-color="#0DA7D9"/>
+              <stop offset="50%" stop-color="#0DA7D9"/>
+              <stop offset="50%" stop-color="#FAD53E"/>
+              <stop offset="100%" stop-color="#D5B120"/>
             </linearGradient>
           </defs>
           <rect x="28.5" y="42" width="3" height="4" rx="1.5" fill="white"/>
@@ -36,17 +36,7 @@
       <a class="nav-item" routerLink="/resources" routerLinkActive="active">Resources</a>
       <a class="nav-item" routerLink="/settings" routerLinkActive="active">Settings</a>
     </nav>
-
-    <div class="sidebar-footer" *ngIf="user$ | async as user">
-      <div class="user-card">
-        <div class="user-avatar">{{ user.name.slice(0, 2).toUpperCase() }}</div>
-        <div class="user-info">
-          <span class="user-name">{{ user.name }}</span>
-          <span class="user-role">{{ user.role }}</span>
-        </div>
-        <button type="button" class="ghost-btn" (click)="logout()">Logout</button>
-      </div>
-    </div>
+    <!-- Sidebar footer removed (profile indicator cleanup) -->
   </aside>
 
   <div class="mobile-overlay" [class.show]="sidebarOpen" (click)="toggleSidebar(false)"></div>
@@ -128,5 +118,32 @@
     <div class="page-container">
       <router-outlet></router-outlet>
     </div>
+
+    <!-- Application Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <div class="brand-logo-group">
+          <svg class="logo-box" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 20px; height: 20px;">
+            <path d="M18 24 C18 13 27 4 38 4 H82 C93 4 102 13 102 24 V64 C102 75 93 84 82 84 H48 C42 84 32 93 27 99 C25.5 100.8 24.5 99.8 25 97 L27 84 C22 84 18 80 18 75 Z" fill="url(#footerShellBubbleGrad)"/>
+            <defs>
+              <linearGradient id="footerShellBubbleGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0DA7D9"/>
+                <stop offset="100%" stop-color="#FAD53E"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text" style="font-size: 13px; letter-spacing: 0.12em; font-weight: 700;">VOICE</span>
+        </div>
+        <span class="footer-sep">|</span>
+        <span class="footer-copyright">© 2026 VOICE Platform. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-version">v1.2.0</span>
+        <span class="footer-sep">|</span>
+        <a class="footer-link" routerLink="/resources">Help & Resources</a>
+        <span class="footer-sep">|</span>
+        <a class="footer-link" routerLink="/settings">System Status</a>
+      </div>
+    </footer>
   </main>
 </section>

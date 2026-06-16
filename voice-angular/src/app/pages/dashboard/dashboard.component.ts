@@ -44,6 +44,14 @@ interface ActivityItem {
   time: string;
 }
 
+interface CarouselSlide {
+  title: string;
+  subtitle: string;
+  ctaText: string;
+  actionUrl: string;
+  image: string;
+}
+
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -57,14 +65,52 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   userName = 'Rithish';
 
+  // Welcome Popup State
+  showWelcomeModal = false;
+
+  // Carousel State
+  currentSlideIndex = 0;
+  private carouselInterval: any;
+
+  carouselSlides: CarouselSlide[] = [
+    {
+      title: 'Actionable Performance Analytics',
+      subtitle: 'Track campaign performance and engagement metrics in real-time.',
+      ctaText: 'Analyze Activity',
+      actionUrl: '/dashboard',
+      image: 'images/analytics_insights_slide.png'
+    },
+    {
+      title: 'Omnichannel HCP Engagement',
+      subtitle: 'Monitor interactions across channels and optimize outreach.',
+      ctaText: 'View Insights',
+      actionUrl: '/campaigns',
+      image: 'images/marketing_outreach_slide.png'
+    },
+    {
+      title: 'Journey Performance Tracking',
+      subtitle: 'Measure journey effectiveness and conversion outcomes.',
+      ctaText: 'Explore Journeys',
+      actionUrl: '/dashboard',
+      image: 'images/journey_builder_slide.png'
+    },
+    {
+      title: 'Campaign Intelligence',
+      subtitle: 'Understand trends and improve healthcare engagement strategies.',
+      ctaText: 'View Reports',
+      actionUrl: '/resources',
+      image: 'images/crm_hub_slide.png'
+    }
+  ];
+
   campaigns: Campaign[] = [
-    { id: 1, name: 'Spring Outreach 2025', type: 'Outbound', status: 'active', progress: 72, calls: 8420, rate: '71%', contacts: 11700, startDate: 'May 15', color: '#18A9E5' },
-    { id: 2, name: 'Product Demo Invite', type: 'Voice Blast', status: 'active', progress: 45, calls: 3200, rate: '68%', contacts: 7100, startDate: 'May 18', color: '#F4C542' },
+    { id: 1, name: 'Spring Outreach 2025', type: 'Outbound', status: 'active', progress: 72, calls: 8420, rate: '71%', contacts: 11700, startDate: 'May 15', color: '#0DA7D9' },
+    { id: 2, name: 'Product Demo Invite', type: 'Voice Blast', status: 'active', progress: 45, calls: 3200, rate: '68%', contacts: 7100, startDate: 'May 18', color: '#FAD53E' },
     { id: 3, name: 'Q2 Survey Campaign', type: 'Outbound', status: 'scheduled', progress: 0, calls: 0, rate: '—', contacts: 4500, startDate: 'May 28', color: '#8b5cf6' },
     { id: 4, name: 'Customer Winback', type: 'Outbound', status: 'completed', progress: 100, calls: 6840, rate: '74%', contacts: 6840, startDate: 'Apr 20', color: '#10b981' },
     { id: 5, name: 'Event Reminder Blast', type: 'Voice Blast', status: 'completed', progress: 100, calls: 2200, rate: '88%', contacts: 2200, startDate: 'May 1', color: '#10b981' },
     { id: 6, name: 'Re-engagement Drive', type: 'Outbound', status: 'paused', progress: 33, calls: 1540, rate: '61%', contacts: 4700, startDate: 'May 10', color: '#f87171' },
-    { id: 7, name: 'Upsell Campaign', type: 'Inbound', status: 'active', progress: 58, calls: 4100, rate: '79%', contacts: 7060, startDate: 'May 12', color: '#18A9E5' },
+    { id: 7, name: 'Upsell Campaign', type: 'Inbound', status: 'active', progress: 58, calls: 4100, rate: '79%', contacts: 7060, startDate: 'May 12', color: '#0DA7D9' },
     { id: 8, name: 'Feedback Collection', type: 'Outbound', status: 'scheduled', progress: 0, calls: 0, rate: '—', contacts: 3800, startDate: 'Jun 2', color: '#8b5cf6' },
   ];
 
@@ -83,12 +129,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   timelineItems: TimelineItem[] = [
-    { label: 'TC', bg: 'rgba(24,169,229,0.12)', color: '#18A9E5', title: 'Telecall completed with Dr. Sharma', meta: 'Cardiology · Mumbai', time: '2m ago' },
-    { label: 'EM', bg: 'rgba(76,192,255,0.12)', color: '#0E8BC4', title: 'Email campaign opened by 142 HCPs', meta: 'Product Launch Q2', time: '18m ago' },
+    { label: 'TC', bg: 'rgba(13,167,217,0.12)', color: '#0DA7D9', title: 'Telecall completed with Dr. Sharma', meta: 'Cardiology · Mumbai', time: '2m ago' },
+    { label: 'EM', bg: 'rgba(13,167,217,0.08)', color: '#0DA7D9', title: 'Email campaign opened by 142 HCPs', meta: 'Product Launch Q2', time: '18m ago' },
     { label: 'WA', bg: 'rgba(16,185,129,0.12)', color: '#059669', title: 'WhatsApp journey step completed', meta: 'Sample Request Flow', time: '34m ago' },
-    { label: 'RG', bg: 'rgba(244,197,66,0.15)', color: '#C9920A', title: 'Region South crossed 90% engagement', meta: 'Regional milestone', time: '1h ago' },
+    { label: 'RG', bg: 'rgba(250,213,62,0.15)', color: '#D5B120', title: 'Region South crossed 90% engagement', meta: 'Regional milestone', time: '1h ago' },
     { label: 'JY', bg: 'rgba(139,92,246,0.12)', color: '#7C3AED', title: 'Journey Onboarding success rate +4.2%', meta: 'AI-detected uplift', time: '2h ago' },
-    { label: 'SM', bg: 'rgba(24,169,229,0.12)', color: '#18A9E5', title: 'SMS blast delivered to 2,840 recipients', meta: 'Webinar Reminder', time: '3h ago' },
+    { label: 'SM', bg: 'rgba(13,167,217,0.12)', color: '#0DA7D9', title: 'SMS blast delivered to 2,840 recipients', meta: 'Webinar Reminder', time: '3h ago' },
   ];
 
   activityItems: ActivityItem[] = [
@@ -107,6 +153,15 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.authService.user$.subscribe((user) => {
       this.userName = user ? user.name.split(' ')[0] : 'Rithish';
     });
+    this.startCarouselRotation();
+
+    // Trigger welcome modal once per session
+    const welcomeDismissed = sessionStorage.getItem('voice_welcome_dismissed');
+    if (welcomeDismissed !== 'true') {
+      setTimeout(() => {
+        this.showWelcomeModal = true;
+      }, 500);
+    }
   }
 
   ngAfterViewInit(): void {
@@ -117,8 +172,40 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.stopCarouselRotation();
     // Destroy charts to prevent memory leaks when leaving page
     Object.values(this.hcCharts).forEach((chart) => chart && chart.destroy());
+  }
+
+  startCarouselRotation(): void {
+    this.carouselInterval = setInterval(() => {
+      this.nextSlide();
+    }, 4500);
+  }
+
+  stopCarouselRotation(): void {
+    if (this.carouselInterval) {
+      clearInterval(this.carouselInterval);
+    }
+  }
+
+  nextSlide(): void {
+    this.currentSlideIndex = (this.currentSlideIndex + 1) % this.carouselSlides.length;
+  }
+
+  prevSlide(): void {
+    this.currentSlideIndex = (this.currentSlideIndex - 1 + this.carouselSlides.length) % this.carouselSlides.length;
+  }
+
+  goToSlide(index: number): void {
+    this.currentSlideIndex = index;
+    this.stopCarouselRotation();
+    this.startCarouselRotation();
+  }
+
+  dismissWelcomeModal(): void {
+    this.showWelcomeModal = false;
+    sessionStorage.setItem('voice_welcome_dismissed', 'true');
   }
 
   filterHcDashboard(period: string, event: Event): void {
@@ -153,10 +240,10 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     Chart.defaults.animation.easing = 'easeOutQuart';
 
     const HC_CHART_COLORS = {
-      blue: '#18A9E5',
-      blueLight: 'rgba(24, 169, 229, 0.25)',
-      gold: '#F4C542',
-      goldLight: 'rgba(244, 197, 66, 0.25)',
+      blue: '#0DA7D9',
+      blueLight: 'rgba(13, 167, 217, 0.25)',
+      gold: '#FAD53E',
+      goldLight: 'rgba(250, 213, 62, 0.25)',
       green: '#10b981',
       red: '#f87171',
       purple: '#8b5cf6',
@@ -200,7 +287,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
               label: 'Engagement',
               data: [58, 61, 64, 62, 66, 67, 68.4],
               borderColor: HC_CHART_COLORS.blue,
-              backgroundColor: hcGradient(ctx, 'rgba(24,169,229,0.28)', 'rgba(24,169,229,0)'),
+              backgroundColor: hcGradient(ctx, 'rgba(13,167,217,0.28)', 'rgba(13,167,217,0)'),
               fill: true,
               tension: 0.45,
               borderWidth: 2.5,
@@ -235,7 +322,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
             labels: ['Telecalls', 'Email', 'SMS', 'WhatsApp'],
             datasets: [{
               data: [18420, 12480, 8920, 6420],
-              backgroundColor: ['rgba(24,169,229,0.9)', 'rgba(76,192,255,0.85)', 'rgba(244,197,66,0.9)', 'rgba(16,185,129,0.85)'],
+              backgroundColor: ['rgba(13,167,217,0.9)', 'rgba(13,167,217,0.65)', 'rgba(250,213,62,0.9)', 'rgba(16,185,129,0.85)'],
               borderRadius: 8,
               borderSkipped: false,
               barThickness: 28,
@@ -274,7 +361,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
                 label: 'Enrolled',
                 data: [820, 940, 1020, 1180, 1240, 1380, 1520, 1680, 1820, 1950, 2100, 2284],
                 borderColor: HC_CHART_COLORS.blue,
-                backgroundColor: hcGradient(ctx, 'rgba(24,169,229,0.35)', 'rgba(24,169,229,0)'),
+                backgroundColor: hcGradient(ctx, 'rgba(13,167,217,0.35)', 'rgba(13,167,217,0)'),
                 fill: true,
                 tension: 0.42,
                 borderWidth: 2.5,
@@ -386,7 +473,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
               label: 'Completion %',
               data: [100, 86, 72, 58, 41],
               borderColor: HC_CHART_COLORS.gold,
-              backgroundColor: hcGradient(ctx, 'rgba(244,197,66,0.3)', 'rgba(244,197,66,0)'),
+              backgroundColor: hcGradient(ctx, 'rgba(250,213,62,0.3)', 'rgba(250,213,62,0)'),
               fill: true,
               tension: 0.45,
               borderWidth: 3,
@@ -480,9 +567,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
             datasets: [{
               data: [42, 28, 18, 12],
               backgroundColor: [
-                'rgba(24,169,229,0.75)',
-                'rgba(76,192,255,0.65)',
-                'rgba(244,197,66,0.75)',
+                'rgba(13,167,217,0.75)',
+                'rgba(13,167,217,0.55)',
+                'rgba(250,213,62,0.75)',
                 'rgba(16,185,129,0.7)',
               ],
               borderWidth: 0,
@@ -518,7 +605,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         html += `<div class="hc-heatmap-col"><div class="hc-heatmap-day-label">${day}</div>`;
         for (let r = 0; r < rows; r++) {
           const op = intensities[r][di];
-          html += `<div class="hc-heatmap-cell" style="background:rgba(24,169,229,${op})" title="${day} — ${Math.round(op * 100)}%"></div>`;
+          html += `<div class="hc-heatmap-cell" style="background:rgba(13,167,217,${op})" title="${day} — ${Math.round(op * 100)}%"></div>`;
         }
         html += '</div>';
       });
@@ -549,8 +636,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
           grad.addColorStop(0, `rgba(${r},${g},${b},0.35)`);
           grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
         } else {
-          grad.addColorStop(0, 'rgba(24,169,229,0.35)');
-          grad.addColorStop(1, 'rgba(24,169,229,0)');
+          grad.addColorStop(0, 'rgba(13,167,217,0.35)');
+          grad.addColorStop(1, 'rgba(13,167,217,0)');
         }
 
         ctx.beginPath();

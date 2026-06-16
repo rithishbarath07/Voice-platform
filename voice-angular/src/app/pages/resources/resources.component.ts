@@ -39,7 +39,7 @@ export class ResourcesComponent {
       type: 'Guide',
       desc: 'Best practices for omnichannel HCP outreach and journey design.',
       icon: '📘',
-      color: '#18A9E5',
+      color: '#0DA7D9',
       status: 'Updated',
       meta: 'PDF · 24 pages',
       detailDesc: 'This playbook outlines standard procedures, frequency limits, and compliance instructions for contacting Healthcare Professionals (HCPs) via digital channels. Essential for field sales, medical science liaisons (MSLs), and marketing representatives.',
@@ -95,7 +95,7 @@ export class ResourcesComponent {
       type: 'Templates',
       desc: 'Standard brief format for field and inside sales alignment.',
       icon: '📋',
-      color: '#F4C542',
+      color: '#FAD53E',
       status: 'Updated',
       meta: 'DOCX · 2 pages',
       detailDesc: 'The standard campaign planning sheet used to define targets, scripts, duration, budget, and channel mix. Must be completed and approved before launch.',
@@ -109,7 +109,7 @@ export class ResourcesComponent {
       type: 'Reference',
       desc: 'Definitions for KPIs, engagement score, and journey metrics.',
       icon: '📊',
-      color: '#18A9E5',
+      color: '#0DA7D9',
       status: 'Ready',
       meta: 'PDF · 5 pages',
       detailDesc: 'A cheat-sheet explaining metrics on the VOICE Dashboard: Touchpoint Frequency, HCP Connect Rate, Journey funnels, and Engagement Score logic.',
@@ -135,7 +135,7 @@ export class ResourcesComponent {
   newResourceDesc = '';
   newResourceLength = '';
   newResourceIcon = '📘';
-  newResourceColor = '#18A9E5';
+  newResourceColor = '#0DA7D9';
 
   // Dynamic Toast Notifications
   toasts: Toast[] = [];
@@ -143,11 +143,11 @@ export class ResourcesComponent {
 
   // Type color & icon maps for new resource additions
   typeMap: { [key: string]: { icon: string, color: string } } = {
-    'Guide': { icon: '📘', color: '#18A9E5' },
+    'Guide': { icon: '📘', color: '#0DA7D9' },
     'Templates': { icon: '✉️', color: '#4CC0FF' },
     'Journeys': { icon: '🛤️', color: '#8B5CF6' },
     'Compliance': { icon: '🛡️', color: '#10B981' },
-    'Reference': { icon: '📊', color: '#18A9E5' }
+    'Reference': { icon: '📊', color: '#0DA7D9' }
   };
 
   get filteredResources(): Resource[] {

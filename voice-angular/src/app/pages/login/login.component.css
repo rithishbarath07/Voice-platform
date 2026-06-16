@@ -265,7 +265,7 @@
 }
 
 .login-form label {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 500;
   color: #334155;
   margin-bottom: 8px;
@@ -321,9 +321,9 @@
 }
 
 .login-form .form-control {
-  padding: 14px 16px 14px 44px;
+  padding: 16px 16px 16px 52px;
   border-radius: 10px;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   border: 1px solid #E2E8F0;
   background: #FFFFFF;
   transition: all 0.2s ease-in-out;
@@ -334,7 +334,7 @@
 
 /* Password padding tweak for visibility toggle */
 .login-form .form-control-pass {
-  padding-right: 44px;
+  padding-right: 52px;
 }
 
 .login-form .form-control:hover {
@@ -439,8 +439,8 @@
 /* Premium Gradient Submit Button */
 .login-btn {
   width: 100%;
-  padding: 14px;
-  font-size: 1rem;
+  padding: 16px;
+  font-size: 1.1rem;
   font-weight: 600;
   color: white;
   background: linear-gradient(135deg, #18A9E5 0%, #007AFF 100%);
@@ -500,9 +500,9 @@
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 10px;
-  padding: 13px 20px;
+  padding: 15px 20px;
   width: 100%;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: #334155;
   transition: all var(--transition);

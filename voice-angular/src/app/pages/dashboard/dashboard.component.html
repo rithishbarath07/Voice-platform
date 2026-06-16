@@ -1,33 +1,5 @@
 <div class="hc-dashboard">
 
-  <div class="hc-welcome-band">
-    <div class="hc-welcome-deco">
-      <div class="hc-deco-ring"></div>
-      <div class="hc-deco-ring hc-deco-ring-2"></div>
-      <div class="hc-orb hc-orb-blue"></div>
-      <div class="hc-orb hc-orb-gold"></div>
-    </div>
-    <div class="hc-welcome-main">
-      <span class="hc-welcome-badge">Healthcare CRM</span>
-      <h2 class="hc-welcome-title">Welcome back, <span class="hc-name-highlight">{{ userName }}</span></h2>
-      <p class="hc-welcome-desc">Your omnichannel HCP engagement command center – campaigns, journeys, and insights in one view.</p>
-    </div>
-    <div class="hc-welcome-metrics">
-      <div class="hc-welcome-metric">
-        <span class="hc-welcome-metric-val">68%</span>
-        <span class="hc-welcome-metric-lbl">Engagement</span>
-      </div>
-      <div class="hc-welcome-metric accent-gold">
-        <span class="hc-welcome-metric-val">24</span>
-        <span class="hc-welcome-metric-lbl">Active journeys</span>
-      </div>
-      <div class="hc-welcome-metric">
-        <span class="hc-welcome-metric-val">8</span>
-        <span class="hc-welcome-metric-lbl">Live campaigns</span>
-      </div>
-    </div>
-  </div>
-
   <div class="hc-page-header">
     <div>
       <h1>Dashboard</h1>
@@ -44,6 +16,44 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Export
       </button>
+    </div>
+  </div>
+
+  <!-- Etihad-style Banner Hero Carousel -->
+  <div class="hc-carousel-wrapper">
+    <div class="hc-carousel">
+      <!-- Slides List -->
+      <div class="hc-carousel-slide" 
+           *ngFor="let slide of carouselSlides; let idx = index"
+           [class.active]="idx === currentSlideIndex"
+           [style.backgroundImage]="'url(' + slide.image + ')'">
+        <div class="carousel-overlay"></div>
+        <div class="hc-slide-content">
+          <h2 class="hc-slide-title">{{ slide.title }}</h2>
+          <p class="hc-slide-desc">{{ slide.subtitle }}</p>
+          <button class="btn-primary hc-slide-cta" [routerLink]="slide.actionUrl">
+            {{ slide.ctaText }}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Arrow Controls -->
+      <button class="carousel-control prev" (click)="prevSlide()" aria-label="Previous Slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="carousel-control next" (click)="nextSlide()" aria-label="Next Slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <!-- Navigation Dots -->
+      <div class="carousel-dots">
+        <span *ngFor="let slide of carouselSlides; let idx = index" 
+              class="dot" 
+              [class.active]="idx === currentSlideIndex"
+              (click)="goToSlide(idx)">
+        </span>
+      </div>
     </div>
   </div>
 
@@ -251,8 +261,8 @@
           <p class="hc-card-subtitle">Enrollment vs active HCP, last 12 months</p>
         </div>
         <div class="hc-legend">
-          <span class="hc-legend-item"><span class="hc-legend-dot" style="background:#18A9E5"></span>Enrolled</span>
-          <span class="hc-legend-item"><span class="hc-legend-dot" style="background:#F4C542"></span>Active</span>
+          <span class="hc-legend-item"><span class="hc-legend-dot" style="background:#0DA7D9"></span>Enrolled</span>
+          <span class="hc-legend-item"><span class="hc-legend-dot" style="background:#FAD53E"></span>Active</span>
         </div>
       </div>
       <div class="hc-card-body">
@@ -457,4 +467,17 @@
     </div>
   </div>
 
+</div>
+
+<!-- Welcome Modal Popup -->
+<div class="welcome-modal-overlay" *ngIf="showWelcomeModal" (click)="dismissWelcomeModal()">
+  <div class="welcome-modal-card glass-panel" (click)="$event.stopPropagation()">
+    <button class="welcome-modal-close" (click)="dismissWelcomeModal()" aria-label="Close modal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="welcome-modal-header-icon">👋</div>
+    <h2 class="welcome-modal-title">Welcome Back, {{ userName }}!</h2>
+    <p class="welcome-modal-desc">Your Healthcare CRM dashboard is ready. Analyze doctor outreach activity, check live campaign results, and track omnichannel journeys.</p>
+    <button class="btn-primary welcome-modal-btn" (click)="dismissWelcomeModal()">Explore Dashboard</button>
+  </div>
 </div>

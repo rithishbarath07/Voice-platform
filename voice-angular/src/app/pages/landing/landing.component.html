@@ -1,0 +1,166 @@
+<div class="landing-container">
+  <!-- Nav Bar -->
+  <header class="landing-nav glass-panel">
+    <div class="brand-logo-group" aria-label="VOICE logo">
+      <svg class="logo-box" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M18 24 C18 13 27 4 38 4 H82 C93 4 102 13 102 24 V64 C102 75 93 84 82 84 H48 C42 84 32 93 27 99 C25.5 100.8 24.5 99.8 25 97 L27 84 C22 84 18 80 18 75 Z" fill="url(#landingBubbleGrad)"/>
+        <defs>
+          <linearGradient id="landingBubbleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0DA7D9"/>
+            <stop offset="50%" stop-color="#0DA7D9"/>
+            <stop offset="50%" stop-color="#FAD53E"/>
+            <stop offset="100%" stop-color="#D5B120"/>
+          </linearGradient>
+        </defs>
+        <rect x="28.5" y="42" width="3" height="4" rx="1.5" fill="white"/>
+        <rect x="34.5" y="40" width="3" height="8" rx="1.5" fill="white"/>
+        <rect x="40.5" y="36.5" width="3" height="15" rx="1.5" fill="white"/>
+        <rect x="46.5" y="33" width="3" height="22" rx="1.5" fill="white"/>
+        <rect x="52.5" y="29.5" width="3" height="29" rx="1.5" fill="white"/>
+        <rect x="58.5" y="26" width="3" height="36" rx="1.5" fill="white"/>
+        <rect x="64.5" y="29.5" width="3" height="29" rx="1.5" fill="white"/>
+        <rect x="70.5" y="33" width="3" height="22" rx="1.5" fill="white"/>
+        <rect x="76.5" y="36.5" width="3" height="15" rx="1.5" fill="white"/>
+        <rect x="82.5" y="40" width="3" height="8" rx="1.5" fill="white"/>
+        <rect x="88.5" y="42" width="3" height="4" rx="1.5" fill="white"/>
+      </svg>
+      <span class="logo-text">VOICE</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-signin-nav" (click)="getStarted()">Sign In</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-bg-mesh">
+      <div class="orb blue-orb"></div>
+      <div class="orb gold-orb"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge">Healthcare Provider Engagement Platform</span>
+      <h1 class="hero-title">Intelligent Omnichannel <span class="text-gradient">HCP Engagement</span></h1>
+      <p class="hero-subtitle">
+        Empower medical representatives, orchestrate automated doctor journeys, and track campaign outreach metrics on a premium, secure platform built for life sciences.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-get-started" (click)="getStarted()">
+          Get Started
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stylized Mockup -->
+    <div class="hero-mockup-container">
+      <div class="mockup-frame glass-panel">
+        <div class="mockup-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <div class="mockup-title">VOICE Platform Dashboard</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="sidebar-item active"></div>
+            <div class="sidebar-item"></div>
+            <div class="sidebar-item"></div>
+            <div class="sidebar-item"></div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-kpi-grid">
+              <div class="mockup-kpi">
+                <span class="lbl">HCP Active</span>
+                <span class="val font-blue">1,562</span>
+              </div>
+              <div class="mockup-kpi">
+                <span class="lbl">Touchpoints</span>
+                <span class="val font-gold">48,240</span>
+              </div>
+              <div class="mockup-kpi">
+                <span class="lbl">Engagement</span>
+                <span class="val font-blue">68.4%</span>
+              </div>
+            </div>
+            <div class="mockup-chart">
+              <div class="bar bar-1"></div>
+              <div class="bar bar-2"></div>
+              <div class="bar bar-3"></div>
+              <div class="bar bar-4"></div>
+              <div class="bar bar-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="section-header">
+      <h2>A Complete Suite for Life Sciences</h2>
+      <p>Seamless orchestration and metrics built specifically for professional healthcare interactions.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass-panel">
+        <div class="feature-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <h3>Healthcare CRM</h3>
+        <p>Keep a comprehensive directory of physicians, specialists, and field agents. Segment lists by region or specialty.</p>
+      </div>
+
+      <div class="feature-card glass-panel">
+        <div class="feature-icon gold">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Omnichannel Campaign Management</h3>
+        <p>Launch targeted communications via voice calls, interactive SMS blasts, email guides, and personalized WhatsApp messages.</p>
+      </div>
+
+      <div class="feature-card glass-panel">
+        <div class="feature-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Smart Journey Orchestration</h3>
+        <p>Design automated steps that respond in real-time to physician responses, from scheduling face-to-face visits to distributing resources.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-card glass-panel">
+      <h2>Ready to transform provider relations?</h2>
+      <p>Get instant access to campaigns, visual calendar dashboards, and AI-powered region suggestions today.</p>
+      <button class="btn-cta" (click)="getStarted()">
+        Launch Dashboard
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Landing Footer -->
+  <footer class="landing-footer">
+    <div class="footer-top">
+      <div class="brand-logo-group">
+        <svg class="logo-box" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 24px; height: 24px;">
+          <path d="M18 24 C18 13 27 4 38 4 H82 C93 4 102 13 102 24 V64 C102 75 93 84 82 84 H48 C42 84 32 93 27 99 C25.5 100.8 24.5 99.8 25 97 L27 84 C22 84 18 80 18 75 Z" fill="url(#footerBubbleGrad)"/>
+          <defs>
+            <linearGradient id="footerBubbleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0DA7D9"/>
+              <stop offset="100%" stop-color="#FAD53E"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text" style="font-size: 14px; letter-spacing: 0.15em;">VOICE</span>
+      </div>
+      <p>Healthcare CRM & Engagement Analytics platform. Real-time omnichannel campaigns, automated sequences, and compliant analytics.</p>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="copyright">© 2026 VOICE Platform. All rights reserved.</span>
+      <span class="version">Version 1.2.0</span>
+    </div>
+  </footer>
+</div>

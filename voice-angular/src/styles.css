@@ -4,15 +4,15 @@
 
 /* CSS Custom Properties */
 :root {
-  --primary: #18A9E5;
-  --primary-dark: #0E8BC4;
-  --primary-light: rgba(24, 169, 229, 0.1);
-  --accent: #F4C542;
-  --accent-dark: #EAA115;
-  --accent-light: rgba(244, 197, 66, 0.12);
+  --primary: #0DA7D9;
+  --primary-dark: #0b8cb5;
+  --primary-light: rgba(13, 167, 217, 0.1);
+  --accent: #FAD53E;
+  --accent-dark: #d5b120;
+  --accent-light: rgba(250, 213, 62, 0.12);
   --bg: #EEF6FB;
-  --bg-mesh-blue: rgba(24, 169, 229, 0.09);
-  --bg-mesh-gold: rgba(244, 197, 66, 0.07);
+  --bg-mesh-blue: rgba(13, 167, 217, 0.09);
+  --bg-mesh-gold: rgba(250, 213, 62, 0.07);
   --surface: #FFFFFF;
   --surface-2: #F4F8FC;
   --border: #D8E6EF;
@@ -23,8 +23,8 @@
   --sidebar-bg: linear-gradient(180deg, #FFFFFF 0%, #F6FBFE 55%, #F0F8FC 100%);
   --sidebar-text: #64748B;
   --sidebar-active: #0F4C6E;
-  --sidebar-active-bg: linear-gradient(90deg, rgba(24, 169, 229, 0.14) 0%, rgba(24, 169, 229, 0.04) 100%);
-  --sidebar-hover-bg: rgba(24, 169, 229, 0.06);
+  --sidebar-active-bg: linear-gradient(90deg, rgba(13, 167, 217, 0.14) 0%, rgba(13, 167, 217, 0.04) 100%);
+  --sidebar-hover-bg: rgba(13, 167, 217, 0.06);
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #f87171;
@@ -76,7 +76,7 @@ body {
   display: flex;
   min-height: 100vh;
   overflow-x: hidden;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -137,11 +137,11 @@ a { text-decoration: none; color: inherit; }
 
 .logo-text {
   font-family: 'Inter', sans-serif;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  background: linear-gradient(90deg, #18A9E5 0%, #4CC0FF 42%, #F4C542 100%);
+  background: linear-gradient(90deg, #0DA7D9 0%, #4CC0FF 42%, #FAD53E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -156,7 +156,7 @@ a { text-decoration: none; color: inherit; }
 .sidebar-nav::-webkit-scrollbar { width: 0; }
 
 .nav-section-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -171,15 +171,15 @@ a { text-decoration: none; color: inherit; }
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 12px;
+  padding: 12px 16px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all var(--transition);
   color: var(--sidebar-text);
   position: relative;
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .nav-item:hover {
@@ -495,8 +495,8 @@ a { text-decoration: none; color: inherit; }
 
 .topbar-btn:hover {
   background: #FFFFFF;
-  color: #18A9E5;
-  box-shadow: 0 2px 8px rgba(24, 169, 229, 0.08);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(13, 167, 217, 0.08);
 }
 
 .notif-badge {
@@ -534,8 +534,8 @@ a { text-decoration: none; color: inherit; }
 }
 
 .topbar-profile:hover {
-  border-color: rgba(24, 169, 229, 0.35);
-  box-shadow: 0 4px 14px rgba(24, 169, 229, 0.1);
+  border-color: rgba(13, 167, 217, 0.35);
+  box-shadow: 0 4px 14px rgba(13, 167, 217, 0.15);
   background: #FAFCFE;
 }
 
@@ -543,7 +543,7 @@ a { text-decoration: none; color: inherit; }
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #18A9E5 0%, #4CC0FF 50%, #F4C542 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #4CC0FF 50%, var(--accent) 100%);
   color: #FFFFFF;
   font-family: 'Sora', sans-serif;
   font-size: 12px;
@@ -587,7 +587,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .topbar-profile:hover .topbar-profile-chevron {
-  color: #18A9E5;
+  color: var(--primary);
   transform: translateY(1px);
 }
 
@@ -597,22 +597,22 @@ a { text-decoration: none; color: inherit; }
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   background: var(--primary);
   color: white;
-  font-size: 13.5px;
-  font-weight: 600;
-  padding: 9px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 22px;
   border-radius: var(--radius-sm);
   transition: all var(--transition);
-  box-shadow: 0 2px 8px rgba(24,169,229,0.3);
+  box-shadow: 0 4px 12px rgba(13,167,217,0.3);
   white-space: nowrap;
 }
 
 .btn-primary:hover {
   background: var(--primary-dark);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(24,169,229,0.35);
+  box-shadow: 0 6px 20px rgba(13,167,217,0.35);
 }
 
 .btn-primary:active { transform: translateY(0); }
@@ -620,12 +620,12 @@ a { text-decoration: none; color: inherit; }
 .btn-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   background: var(--surface);
   color: var(--text-primary);
-  font-size: 13.5px;
-  font-weight: 500;
-  padding: 9px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 22px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border);
   transition: all var(--transition);
@@ -926,7 +926,7 @@ body.dashboard-bg .page-container {
 
 .kpi-value {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1;
@@ -935,9 +935,9 @@ body.dashboard-bg .page-container {
 }
 
 .kpi-label {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 14px;
 }
 
@@ -1132,7 +1132,7 @@ body.dashboard-bg .page-container {
 .table-head {
   display: grid;
   grid-template-columns: 2fr 1fr 1.5fr 0.8fr 0.7fr;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -1562,8 +1562,8 @@ body.dashboard-bg .page-container {
 .contacts-table th {
   text-align: left;
   padding: 10px 16px;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--text-tertiary);
@@ -3040,3 +3040,38 @@ body.dashboard-bg .page-container {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* =============================================
+   GLOBAL FORM AND TYPOGRAPHY ENHANCEMENTS
+   ============================================= */
+label, .form-label {
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 8px !important;
+  display: inline-block !important;
+}
+
+input[type="text"], input[type="email"], input[type="password"], select, textarea, .form-control, .search-input {
+  font-size: 15px !important;
+  padding: 10px 16px !important;
+}
+
+.section-title, .widget-title, .chart-title {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+}
+
+.page-title {
+  font-size: 28px !important;
+}
+
+.page-subtitle {
+  font-size: 15px !important;
+}
+
+.status-badge.completed {
+  background: rgba(13, 167, 217, 0.1) !important;
+  color: var(--primary) !important;
+}
+
